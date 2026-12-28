@@ -673,7 +673,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HERO='https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QmH0bznTEokSxJxOsrZcZEThnod';
 const amap=(city,kw)=>'https://uri.amap.com/search?keyword='+encodeURIComponent(kw)+'&city='+encodeURIComponent(city);
-const fmtDate=ts=>{const d=new Date(ts);const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());};
+const fmtDate=ts=>{const d=new Date(ts);if(isNaN(d.getTime()))return '时间未知';const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());};
 
 function toast(msg){const r=$('#toast-root');r.innerHTML='<div class="toast">'+esc(msg)+'</div>';clearTimeout(toast._t);toast._t=setTimeout(()=>r.innerHTML='',2200);}
 
@@ -685,7 +685,7 @@ async function dbPut(rec){const d=await idb();return new Promise((res,rej)=>{con
 async function dbDel(id){const d=await idb();return new Promise((res,rej)=>{const tx=d.transaction('checkins','readwrite');tx.objectStore('checkins').delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
 
 /* ===== 全局状态 ===== */
-const state={city:localStorage.getItem('lvji-city')||'',raw:localStorage.getItem('lvji-raw')||'',tab:'spots',records:[],locating:false,locErr:'',q:'',filter:'all',days:JSON.parse(localStorage.getItem('lvji-days')||'{}')};
+const state={city:localStorage.getItem('lvji-city')||'',raw:localStorage.getItem('lvji-raw')||'',tab:'spots',records:[],locating:false,locErr:'',q:'',filter:'all',days:(()=>{try{const d=JSON.parse(localStorage.getItem('lvji-days')||'{}');return (d&&typeof d==='object'&&!Array.isArray(d))?d:{};}catch(_){return {};}})()};
 
 /* ===== 定位与逆地理编码 ===== */
 function normCity(s){if(!s)return '';return String(s).replace(/(市|地区|盟|自治州|特别行政区|林区)$/,'').trim();}
@@ -720,11 +720,11 @@ const doneSpots=city=>new Set(recsOf(city).map(r=>r.spot));
 const photoCount=rs=>rs.reduce((n,r)=>n+(r.photos?r.photos.length:0),0);
 
 /* ===== 按天数生成行程 ===== */
-const getDays=c=>state.days[c]||3;
+const getDays=c=>Math.max(1,Math.min(7,Math.round(+state.days[c])||3));
 function setDays(c,n){n=Math.max(1,Math.min(7,n));state.days[c]=n;localStorage.setItem('lvji-days',JSON.stringify(state.days));render();}
 function planCity(city,n){
   const c=CITIES[city];
-  const W=s=>/一天/.test(s.t)?2:/大半天/.test(s.t)?1.5:/半天/.test(s.t)?1:0.5;
+  const W=s=>/(两天|两日|一天)/.test(s.t)?2:/大半天/.test(s.t)?1.5:/半天/.test(s.t)?1:0.5;
   const isN=s=>/晚|夜/.test(s.t);
   const ds=c.spots.filter(s=>!isN(s)),ns=c.spots.filter(isN);
   const bins=[];let cur=[],load=0;
@@ -925,7 +925,7 @@ function render(){
   else app.innerHTML=viewGuide();
   ['guide','footprints','cities'].forEach(x=>{const b=$('#nv-'+x);if(b)b.classList.toggle('on',(v||'guide')===x||(x==='guide'&&!['footprints','cities'].includes(v)));});
   const sel=$('#fp-filter');if(sel)sel.onchange=e=>{state.filter=e.target.value;render();};
-  const q=$('#city-q');if(q)q.oninput=e=>{state.q=e.target.value;const pos=e.target.selectionStart;render();const nq=$('#city-q');nq.focus();nq.setSelectionRange(pos,pos);};
+  const q=$('#city-q');if(q)q.oninput=e=>{if(e.isComposing)return;state.q=e.target.value;const pos=e.target.selectionStart;render();const nq=$('#city-q');nq.focus();nq.setSelectionRange(pos,pos);};
 }
 window.addEventListener('hashchange',render);
 
@@ -948,7 +948,7 @@ document.addEventListener('click',async e=>{
   else if(act==='ck-rm'){syncCk();ck.photos.splice(+t.dataset.i,1);drawCheckin();}
   else if(act==='ck-save')saveCheckin();
   else if(act==='zoom'){const r=state.records.find(x=>x.id===t.dataset.id);if(r){const src=r.photos[+t.dataset.i];$('#modal-root').innerHTML='<div class="lightbox" data-act="lb-close"><img src="'+src+'" alt="打卡照片"><button class="x" data-act="lb-close">✕</button></div>';}}
-  else if(act==='lb-close'){$('#modal-root').innerHTML='';}
+  else if(act==='lb-close'){if(e.target===t||t.classList.contains('x'))$('#modal-root').innerHTML='';}
   else if(act==='del'){const id=t.dataset.id;if(confirm('删除这条打卡记录？照片会一并删除。')){await dbDel(id);state.records=await dbAll();toast('已删除');render();}}
   else if(act==='export'){
     if(!state.records.length){toast('还没有打卡记录');return;}
@@ -964,7 +964,7 @@ $('#import-file').addEventListener('change',async e=>{
     const rs=Array.isArray(j)?j:j.records;
     if(!Array.isArray(rs))throw 0;
     let n=0;
-    for(const r of rs){if(r&&r.id&&r.city&&r.spot&&Array.isArray(r.photos)){await dbPut(r);n++;}}
+    for(const r of rs){if(r&&r.id&&r.city&&r.spot&&Array.isArray(r.photos)){if(!r.ts||isNaN(new Date(r.ts).getTime()))r.ts=Date.now();await dbPut(r);n++;}}
     state.records=await dbAll();toast('已导入 '+n+' 条打卡 ✅');render();
   }catch(_){toast('备份文件格式不正确');}
   e.target.value='';
