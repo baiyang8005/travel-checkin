@@ -177,6 +177,21 @@ textarea.ck-input{resize:vertical;min-height:70px}
 .lightbox .x{position:absolute;top:16px;right:18px;color:#fff;font-size:26px;padding:8px}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:300;background:var(--ink);color:#fff;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:fin .2s;white-space:nowrap}
 .foot-note{margin-top:26px;font-size:11px;color:#b3a996;text-align:center;line-height:1.8}
+
+/* ===== 天数行程生成器 ===== */
+.planner{padding:20px 16px;margin-bottom:12px;text-align:center}
+.planner h4{font-size:16px;font-weight:900;margin-bottom:12px}
+.stepper{display:flex;align-items:center;justify-content:center;gap:16px}
+.stepper button{width:46px;height:46px;border-radius:50%;background:#fff;border:1.5px solid var(--line);font-size:24px;font-weight:900;color:var(--coral-d);box-shadow:var(--shadow);line-height:1}
+.stepper button:active{transform:scale(.92)}
+.stepper b{font-size:32px;font-weight:900;min-width:42px}
+.stepper span{color:var(--sub);font-size:14px}
+.pl-quick{display:flex;gap:6px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.pl-quick button{padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--sub)}
+.pl-quick button.on{background:var(--coral);border-color:var(--coral);color:#fff}
+.pl-note{font-size:12px;color:var(--sub);margin-top:12px}
+.pl-row{display:flex;gap:8px;font-size:13.5px;color:#4c463d;margin-top:7px;align-items:flex-start;text-align:left}
+.pl-row .k{flex:0 0 64px;font-weight:700;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -411,7 +426,7 @@ const CITIES = {
  {n:"双塔寺",e:"🗼",d:"永祚寺双塔凌霄，明代牡丹紫霞仙，太原城市标志。",t:"门票约30元 · 建议2小时"},
  {n:"蒙山大佛",e:"🗿",d:"北齐摩崖大佛，比乐山大佛早162年，山间步道清幽。",t:"门票约50元 · 建议半天"},
  {n:"柳巷·食品街",e:"🍜",d:"太原最老商业街，食品街从街头吃到街尾。",t:"免费 · 建议2小时"}],
- foods:[{n:"刀削面",d:"飞刀削面柳叶形，浇头随心"},{n:"头脑",d:"清和元药膳早餐，配帽盒"},{n:"过油肉",d:"晋菜头牌，肉片滑嫩醋香"},{n:"莜面栲栳栳",d:"莜面卷蒸制，蘸羊肉臊子"}],
+ foods:[{n:"刀削面",d:"飞刀削面柳叶形，浇头随心"},{n:"头脑",d:"清和元药膳早餐，配帽盒"},{n:"过油肉",d:"晋菜头牌，肉片滑嫩醋香"},{n:"莜面栲栳",d:"莜面卷蒸制，蘸羊肉臊子"}],
  routes:[{t:"Day 1 古晋线",d:"晋祠 → 蒙山大佛 → 晚上食品街"},{t:"Day 2 博物线",d:"山西博物院 → 双塔寺 → 柳巷"}],
  tips:["晋祠在西南郊，公交旅游专线可达","山西面食按碗卖，分量实在","博物院周一闭馆需预约"]},
 "大同":{p:"山西",e:"🗿",tag:"北魏古都，石窟之城",spots:[
@@ -459,6 +474,198 @@ const CITIES = {
  foods:[{n:"牛肉汤",d:"洛阳人清晨一碗汤，配饼丝"},{n:"洛阳水席",d:"二十四道菜汤汤水水，真不同老字号"},{n:"不翻汤",d:"绿豆小饼不翻面，老城十字街"},{n:"浆面条",d:"绿豆浆发酵煮面，酸香独特"}],
  routes:[{t:"Day 1 石窟线",d:"龙门石窟 → 白马寺 → 晚上洛邑古城汉服夜游"},{t:"Day 2 老君山",d:"老君山一日：索道上山 → 金顶 → 云海"},{t:"Day 3 博物线",d:"洛阳博物馆 → 应天门遗址 → 十字街夜市"}],
  tips:["4月牡丹花会全城花海，房价也涨","龙门石窟西山精华，东山可远观","老君山索道排队久，早去"]},
+"深圳":{p:"广东",e:"🌆",tag:"设计之都，山海连城",spots:[
+ {n:"深圳湾公园",e:"🌅",d:"滨海栈道看日落与候鸟，城市与海无缝相接。",t:"免费 · 建议半天"},
+ {n:"世界之窗",e:"🗼",d:"微缩世界景观，晚上灯光秀与演出。",t:"门票约220元 · 建议半天"},
+ {n:"大梅沙海滨公园",e:"🏖️",d:"免费开放的城市沙滩，夏季玩水好去处。",t:"免费 · 建议半天"},
+ {n:"莲花山公园",e:"🌳",d:"山顶广场俯瞰福田CBD天际线，傍晚最出片。",t:"免费 · 建议2小时"}],
+ foods:[{n:"椰子鸡火锅",d:"清甜椰青煮文昌鸡"},{n:"潮汕牛肉火锅",d:"现切牛肉涮八秒"},{n:"肠粉",d:"广式布拉肠早餐"}],
+ routes:[{t:"Day 1 城市线",d:"莲花山 → 市民中心 → 深圳湾日落"},{t:"Day 2 山海线",d:"世界之窗 → 大梅沙海滨"}],
+ tips:["地铁覆盖几乎所有景点","夏季台风季留意天气"]},
+"海口":{p:"海南",e:"🌴",tag:"椰城慢生活，骑楼老街",spots:[
+ {n:"骑楼老街",e:"🏛️",d:"南洋风格百年骑楼群，海口最有味道的一段。",t:"免费 · 建议2小时"},
+ {n:"假日海滩",e:"🏖️",d:"市区免费海滩，傍晚看琼州海峡日落。",t:"免费 · 建议半天"},
+ {n:"雷琼火山口公园",e:"🌋",d:"万年火山口与熔岩隧道，登顶望全城。",t:"门票约60元 · 建议半天"},
+ {n:"海南省博物馆",e:"🏛️",d:"南海沉船与黎族文化，免费需预约。",t:"免费 · 建议2-3小时 · 周一闭馆"}],
+ foods:[{n:"海南粉",d:"腌粉拌卤汁，早餐标配"},{n:"清补凉",d:"椰奶底解暑神器"},{n:"老爸茶",d:"一壶茶配点心坐一下午"}],
+ routes:[{t:"Day 1 老城线",d:"骑楼老街 → 钟楼 → 假日海滩日落"},{t:"Day 2 火山线",d:"火山口公园 → 省博 → 老爸茶"}],
+ tips:["老爸茶下午最热闹","防晒必备"]},
+"北海":{p:"广西",e:"🐚",tag:"天下第一滩，涠洲岛",spots:[
+ {n:"银滩",e:"🏖️",d:"滩长平沙细白，天下第一滩。",t:"免费 · 建议半天"},
+ {n:"涠洲岛",e:"🏝️",d:"中国最年轻火山岛，鳄鱼山与五彩滩。",t:"船票+门票约300元 · 建议一天"},
+ {n:"北海老街",e:"🏛️",d:"百年骑楼老街，虾饼与糖水。",t:"免费 · 建议2小时"},
+ {n:"冠头岭",e:"🌅",d:"海蚀礁石与日落，北海最佳日落机位。",t:"免费 · 建议2小时"}],
+ foods:[{n:"虾饼",d:"老街现炸虾饼酥脆"},{n:"海鲜粉",d:"螺肉海鲜煮粉"},{n:"糖水",d:"槐花粉清补凉"}],
+ routes:[{t:"Day 1 海岸线",d:"银滩 → 北海老街 → 冠头岭日落"},{t:"Day 2 海岛线",d:"涠洲岛一日：鳄鱼山 → 五彩滩"}],
+ tips:["涠洲岛船票提前买","5-10月最宜"]},
+"拉萨":{p:"西藏",e:"🛕",tag:"日光之城，信仰之地",spots:[
+ {n:"布达拉宫",e:"🏯",d:"世界屋脊上的宫堡，红白白宫震撼，需提前预约。",t:"门票约200元 · 建议半天 · 需预约"},
+ {n:"大昭寺",e:"🛕",d:"藏传佛教中心，释迦牟尼十二岁等身像。",t:"门票约85元 · 建议2小时"},
+ {n:"八廓街",e:"🏮",d:"围绕大昭寺的转经道，甜茶馆与手工艺。",t:"免费 · 建议2小时"},
+ {n:"纳木错",e:"💧",d:"天湖圣境，海拔4718米的蓝。",t:"门票约120元 · 建议一天"}],
+ foods:[{n:"甜茶",d:"藏式奶茶配藏面"},{n:"藏面",d:"碱水面配牦牛肉汤"},{n:"牦牛肉火锅",d:"高原能量大餐"}],
+ routes:[{t:"Day 1 圣城线",d:"布达拉宫 → 大昭寺 → 八廓街转经"},{t:"Day 2 天湖线",d:"纳木错一日往返"}],
+ tips:["海拔3650米，先适应两天防高反","布宫门票旺季提前预约"]},
+"西宁":{p:"青海",e:"🏔️",tag:"夏都西宁，青海湖门户",spots:[
+ {n:"塔尔寺",e:"🛕",d:"藏传佛教格鲁派六大寺之一，酥油花三绝。",t:"门票约70元 · 建议半天"},
+ {n:"青海湖",e:"💧",d:"中国最大内陆湖，七月油菜花海环湖。",t:"门票约90元 · 建议一天"},
+ {n:"茶卡盐湖",e:"🪞",d:"天空之镜，晴天倒影如幻境。",t:"门票约60元 · 建议一天"},
+ {n:"东关清真大寺",e:"🕌",d:"西北四大清真寺之一，建筑恢弘。",t:"免费 · 建议1小时"}],
+ foods:[{n:"手抓羊肉",d:"高原羊肉原汁原味"},{n:"青海酸奶",d:"表面一层奶皮"},{n:"尕面片",d:"手工揪面片"}],
+ routes:[{t:"Day 1 城市线",d:"塔尔寺 → 东关大寺 → 莫家街"},{t:"Day 2 环线",d:"青海湖 → 茶卡盐湖"}],
+ tips:["7-8月油菜花最美","海拔3200米注意适应"]},
+"兰州":{p:"甘肃",e:"🍜",tag:"黄河之都，一碗面一座城",spots:[
+ {n:"中山桥",e:"🌉",d:"天下黄河第一桥，百年铁桥夜景。",t:"免费 · 建议1小时"},
+ {n:"白塔山公园",e:"⛰️",d:"登顶俯瞰黄河穿城，白塔夕照。",t:"免费 · 建议2小时"},
+ {n:"甘肃省博物馆",e:"🏛️",d:"马踏飞燕真品在此，免费需预约。",t:"免费 · 建议3小时 · 周一闭馆"},
+ {n:"黄河母亲雕像",e:"🗿",d:"黄河风情线地标，河畔散步。",t:"免费 · 建议1小时"}],
+ foods:[{n:"牛肉面",d:"一清二白三红四绿五黄"},{n:"灰豆子",d:"蓬灰煮豌豆甜汤"},{n:"甜胚子",d:"燕麦发酵清甜"}],
+ routes:[{t:"Day 1 黄河线",d:"省博 → 中山桥 → 白塔山夜景"},{t:"Day 2 风情线",d:"黄河母亲 → 水车园 → 河畔骑行"}],
+ tips:["牛肉面早餐吃最地道","省博周一闭馆"]},
+"银川":{p:"宁夏",e:"🏜️",tag:"塞上湖城，西夏古都",spots:[
+ {n:"镇北堡西部影城",e:"🎬",d:"大话西游取景地，荒凉美学。",t:"门票约100元 · 建议半天"},
+ {n:"西夏陵",e:"🏛️",d:"东方金字塔，神秘西夏王陵。",t:"门票约85元 · 建议半天"},
+ {n:"沙湖",e:"🏜️",d:"沙水相依，芦苇与候鸟。",t:"门票约130元 · 建议半天"},
+ {n:"览山公园",e:"🌅",d:"罗马柱式观景台看日落，网红机位。",t:"免费 · 建议晚上2小时"}],
+ foods:[{n:"手抓羊肉",d:"滩羊不膻"},{n:"羊杂碎",d:"早餐暖身"},{n:"八宝茶",d:"盖碗茶配点心"}],
+ routes:[{t:"Day 1 西夏线",d:"西部影城 → 西夏陵"},{t:"Day 2 沙湖线",d:"沙湖 → 览山日落"}],
+ tips:["影城适合拍武侠风照片","防晒防沙"]},
+"乌鲁木齐":{p:"新疆",e:"🏔️",tag:"亚洲之心，雪山下的城",spots:[
+ {n:"新疆国际大巴扎",e:"🕌",d:"世界最大巴扎，歌舞与干果地毯。",t:"免费 · 建议2小时"},
+ {n:"天山天池",e:"💧",d:"博格达峰下的高山湖泊，雪山倒影。",t:"门票约155元 · 建议一天"},
+ {n:"新疆维吾尔自治区博物馆",e:"🏛️",d:"干尸陈列与丝路文物，免费。",t:"免费 · 建议3小时 · 周一闭馆"},
+ {n:"红山公园",e:"⛰️",d:"城心红山塔，俯瞰乌鲁木齐。",t:"免费 · 建议2小时"}],
+ foods:[{n:"大盘鸡",d:"皮带面拌鸡汤"},{n:"烤包子",d:"馕坑烤制皮脆肉香"},{n:"手抓饭",d:"胡萝卜羊肉焖饭"}],
+ routes:[{t:"Day 1 城市线",d:"大巴扎 → 博物馆 → 红山公园"},{t:"Day 2 天池线",d:"天山天池一日"}],
+ tips:["作息比内地晚两小时","安检较多预留时间"]},
+"敦煌":{p:"甘肃",e:"🐪",tag:"大漠孤烟，千年莫高",spots:[
+ {n:"莫高窟",e:"🎨",d:"千年壁画与彩塑，世界艺术宝库，票需提前抢。",t:"门票约238元 · 建议半天 · 需预约"},
+ {n:"鸣沙山月牙泉",e:"🏜️",d:"沙泉共生奇观，骑骆驼看大漠日落。",t:"门票约110元 · 建议半天"},
+ {n:"玉门关",e:"🏯",d:"春风不度玉门关，汉长城遗址。",t:"门票约40元 · 建议半天"},
+ {n:"敦煌夜市",e:"🍢",d:"沙州夜市烤肉与杏皮水，晚上最热闹。",t:"免费 · 建议晚上2小时"}],
+ foods:[{n:"驴肉黄面",d:"敦煌招牌面食"},{n:"杏皮水",d:"解暑酸甜"},{n:"烤羊排",d:"大漠风味"}],
+ routes:[{t:"Day 1 艺术线",d:"莫高窟 → 鸣沙山月牙泉日落"},{t:"Day 2 边关线",d:"玉门关 → 雅丹魔鬼城"}],
+ tips:["莫高窟票提前一个月抢","鸣沙山傍晚去不晒"]},
+"张家界":{p:"湖南",e:"⛰️",tag:"奇峰三千，阿凡达悬浮山",spots:[
+ {n:"张家界国家森林公园",e:"⛰️",d:"袁家界哈利路亚山原型，门票4日有效。",t:"门票约228元 · 建议一天"},
+ {n:"天门山",e:"🚡",d:"天门洞与玻璃栈道，索道穿云。",t:"门票约278元含索道 · 建议一天"},
+ {n:"大峡谷玻璃桥",e:"🌉",d:"世界最高玻璃桥，俯瞰峡谷。",t:"门票约128元 · 建议半天"},
+ {n:"溪布街",e:"🏮",d:"土家风情街，晚上酒吧与小吃。",t:"免费 · 建议晚上2小时"}],
+ foods:[{n:"三下锅",d:"腊肉豆腐萝卜一锅炖"},{n:"土家腊肉",d:"烟熏风味"},{n:"葛根粉",d:"清热甜品"}],
+ routes:[{t:"Day 1 峰林线",d:"森林公园：袁家界 → 天子山"},{t:"Day 2 天门线",d:"天门山玻璃栈道 → 溪布街"}],
+ tips:["森林公园票4日有效别赶","山上天气多变带雨衣"]},
+"贵阳":{p:"贵州",e:"🌶️",tag:"避暑之都，酸辣山城",spots:[
+ {n:"青岩古镇",e:"🏯",d:"六百年军事古镇，状元蹄与玫瑰糖。",t:"门票约10元 · 建议半天"},
+ {n:"黔灵山公园",e:"🐒",d:"城心山林与猕猴，弘福寺香火。",t:"门票约5元 · 建议半天"},
+ {n:"甲秀楼",e:"🏮",d:"南明河上的明代楼阁，夜景倒影。",t:"免费 · 建议1小时"},
+ {n:"花溪夜郎谷",e:"🗿",d:"石头城堡艺术部落，小众出片。",t:"门票约20元 · 建议2小时"}],
+ foods:[{n:"酸汤鱼",d:"红酸汤煮稻花鱼"},{n:"丝娃娃",d:"薄饼卷素菜蘸酸汤"},{n:"肠旺面",d:"肥肠血旺脆哨面"}],
+ routes:[{t:"Day 1 城市线",d:"黔灵山 → 甲秀楼夜景"},{t:"Day 2 古镇线",d:"青岩古镇 → 花溪夜郎谷"}],
+ tips:["夏天均温23℃避暑天堂","酸辣开胃备酸奶"]},
+"南昌":{p:"江西",e:"🏯",tag:"英雄城，落霞与孤鹜齐飞",spots:[
+ {n:"滕王阁",e:"🏯",d:"江南三大名楼，登阁望赣江，夜景更美。",t:"门票约50元 · 建议2小时"},
+ {n:"八一广场",e:"🗼",d:"军旗升起的地方，纪念塔肃穆。",t:"免费 · 建议1小时"},
+ {n:"江西省博物馆",e:"🏛️",d:"海昏侯金器震撼，免费需预约。",t:"免费 · 建议3小时 · 周一闭馆"},
+ {n:"万寿宫历史文化街区",e:"🏮",d:"赣派建筑夜游街区，小吃与灯光。",t:"免费 · 建议晚上2小时"}],
+ foods:[{n:"南昌拌粉",d:"早餐灵魂拌粉"},{n:"瓦罐汤",d:"拌粉标配煨汤"},{n:"藜蒿炒腊肉",d:"鄱阳湖草香"}],
+ routes:[{t:"Day 1 名楼线",d:"滕王阁 → 八一广场 → 万寿宫夜景"},{t:"Day 2 博物线",d:"省博 → 秋水广场喷泉"}],
+ tips:["拌粉+瓦罐汤是早餐标配","滕王阁夜景更美"]},
+"黄山":{p:"安徽",e:"🌄",tag:"黄山归来不看岳",spots:[
+ {n:"黄山风景区",e:"⛰️",d:"奇松怪石云海温泉，五岳归来不看山。",t:"门票约190元 · 建议一天"},
+ {n:"宏村",e:"🏘️",d:"画里乡村，月沼与南湖徽派倒影。",t:"门票约104元 · 建议半天"},
+ {n:"西递",e:"🏯",d:"桃花源里人家，徽派古建博物馆。",t:"门票约104元 · 建议半天"},
+ {n:"屯溪老街",e:"🏮",d:"活动的清明上河图，徽墨歙砚。",t:"免费 · 建议晚上2小时"}],
+ foods:[{n:"臭鳜鱼",d:"闻臭吃香徽菜头牌"},{n:"毛豆腐",d:"长毛煎制蘸辣酱"},{n:"黄山烧饼",d:"梅干菜肉馅酥脆"}],
+ routes:[{t:"Day 1 黄山线",d:"黄山一日：索道上 → 光明顶 → 迎客松"},{t:"Day 2 徽州线",d:"宏村 → 西递 → 屯溪老街"}],
+ tips:["山上住一晚看日出最佳","雨后云海概率高"]},
+"济南":{p:"山东",e:"⛲",tag:"泉城，四面荷花三面柳",spots:[
+ {n:"趵突泉",e:"⛲",d:"天下第一泉，三股水昼夜喷涌。",t:"门票约40元 · 建议2小时"},
+ {n:"大明湖",e:"🛶",d:"泉城明珠，夏荷秋柳，免费开放。",t:"免费 · 建议半天"},
+ {n:"千佛山",e:"⛰️",d:"登顶俯瞰泉城，隋代佛像。",t:"门票约30元 · 建议半天"},
+ {n:"芙蓉街",e:"🍢",d:"老城小吃街，油旋与把子肉。",t:"免费 · 建议晚上2小时"}],
+ foods:[{n:"把子肉",d:"浓油赤酱配米饭"},{n:"甜沫",d:"咸香小米面粥"},{n:"油旋",d:"螺旋酥脆葱香"}],
+ routes:[{t:"Day 1 泉水线",d:"趵突泉 → 大明湖 → 芙蓉街"},{t:"Day 2 山泉线",d:"千佛山 → 泉城广场"}],
+ tips:["泉水直饮点可尝","夏天大明湖荷花"]},
+"泰安":{p:"山东",e:"⛰️",tag:"五岳独尊，登泰山而小天下",spots:[
+ {n:"泰山",e:"⛰️",d:"五岳之首，夜爬看日出是经典体验。",t:"门票约115元 · 建议一天"},
+ {n:"岱庙",e:"⛩️",d:"泰山脚下帝王庙宇，古建与碑刻。",t:"门票约30元 · 建议2小时"},
+ {n:"泰山地下龙宫",e:"💧",d:"溶洞漂流清凉奇观。",t:"门票约108元 · 建议半天"},
+ {n:"天平湖",e:"🛶",d:"湖畔休闲，望泰山倒影。",t:"免费 · 建议2小时"}],
+ foods:[{n:"泰山煎饼",d:"薄脆卷大葱"},{n:"豆腐宴",d:"泰山泉水豆腐"},{n:"赤鳞鱼",d:"泰山特产溪鱼"}],
+ routes:[{t:"Day 1 登山线",d:"岱庙 → 红门夜爬泰山看日出"},{t:"Day 2 休整线",d:"下山休整 → 地下龙宫"}],
+ tips:["夜爬带手电和外套","索道可省体力"]},
+"烟台":{p:"山东",e:"🍷",tag:"仙境海岸，葡萄酒城",spots:[
+ {n:"蓬莱阁",e:"🏯",d:"人间仙境，海市蜃楼传说之地。",t:"门票约100元 · 建议半天"},
+ {n:"养马岛",e:"🏝️",d:"北方小马尔代夫，环岛路海水清澈。",t:"免费 · 建议半天"},
+ {n:"烟台山",e:"🗼",d:"领事馆建筑群与灯塔，俯瞰海岸。",t:"免费 · 建议2小时"},
+ {n:"张裕酒文化博物馆",e:"🍷",d:"百年葡萄酒城，地下大酒窖。",t:"门票约50元 · 建议2小时"}],
+ foods:[{n:"鲅鱼水饺",d:"胶东鲜味"},{n:"焖子",d:"地瓜粉煎制"},{n:"海肠捞饭",d:"脆嫩海肠拌饭"}],
+ routes:[{t:"Day 1 海岸线",d:"烟台山 → 滨海路 → 养马岛"},{t:"Day 2 仙境线",d:"蓬莱阁一日"}],
+ tips:["海市蜃楼可遇不可求","海鲜秋季最肥"]},
+"郑州":{p:"河南",e:"🚄",tag:"天地之中，商都绿城",spots:[
+ {n:"河南博物院",e:"🏛️",d:"九大镇院之宝，贾湖骨笛与妇好鸮尊。",t:"免费需预约 · 建议3小时 · 周一闭馆"},
+ {n:"二七纪念塔",e:"🗼",d:"郑州地标，双塔纪念二七大罢工。",t:"免费 · 建议1小时"},
+ {n:"只有河南·戏剧幻城",e:"🎭",d:"沉浸式戏剧群落，一天看不完。",t:"门票约290元 · 建议一天"},
+ {n:"少林寺",e:"🛕",d:"禅宗祖庭武林圣地，塔林与武术表演。",t:"门票约80元 · 建议半天"}],
+ foods:[{n:"烩面",d:"羊肉汤宽面"},{n:"胡辣汤",d:"早餐胡椒香"},{n:"焖饼",d:"饼丝焖入味"}],
+ routes:[{t:"Day 1 博物线",d:"河南博物院 → 二七塔 → 德化街"},{t:"Day 2 戏剧线",d:"少林寺 → 只有河南幻城"}],
+ tips:["豫博镇院之宝必看","胡辣汤早餐吃"]},
+"开封":{p:"河南",e:"🏮",tag:"八朝古都，大宋梦华",spots:[
+ {n:"清明上河园",e:"🏮",d:"按清明上河图复建，宋代市井演出。",t:"门票约120元 · 建议一天"},
+ {n:"开封府",e:"⚖️",d:"包公办公地，开衙仪式表演。",t:"门票约65元 · 建议2小时"},
+ {n:"大相国寺",e:"🛕",d:"北宋皇家寺院，千手千眼观音。",t:"门票约40元 · 建议2小时"},
+ {n:"鼓楼夜市",e:"🍢",d:"千年夜市，灌汤包炒凉粉。",t:"免费 · 建议晚上2小时"}],
+ foods:[{n:"灌汤包",d:"先开窗后喝汤"},{n:"桶子鸡",d:"咸香脆皮"},{n:"炒凉粉",d:"夜市焦香"}],
+ routes:[{t:"Day 1 宋韵线",d:"清明上河园 → 开封府"},{t:"Day 2 古寺线",d:"大相国寺 → 鼓楼夜市"}],
+ tips:["入园拿演出时间表","夜市晚上最热闹"]},
+"沈阳":{p:"辽宁",e:"🏯",tag:"一朝发祥地，两代帝王都",spots:[
+ {n:"沈阳故宫",e:"🏯",d:"清初皇宫，满族特色建筑。",t:"门票约50元 · 建议3小时"},
+ {n:"张学良旧居",e:"🏛️",d:"大帅府与赵一荻故居，民国风云。",t:"门票约50元 · 建议2小时"},
+ {n:"北陵公园",e:"🌳",d:"清昭陵皇太极陵寝，古松参天。",t:"门票约6元 · 建议半天"},
+ {n:"中街",e:"🍢",d:"中国最早商业街，老边饺子与鸡架。",t:"免费 · 建议晚上2小时"}],
+ foods:[{n:"老边饺子",d:"百年煸馅饺子"},{n:"鸡架",d:"沈阳灵魂熏鸡架"},{n:"回头",d:"清真煎制面食"}],
+ routes:[{t:"Day 1 皇城线",d:"故宫 → 张氏帅府 → 中街"},{t:"Day 2 历史线",d:"北陵 → 九一八历史博物馆"}],
+ tips:["鸡架是沈阳灵魂","冬季保暖"]},
+"扬州":{p:"江苏",e:"🌸",tag:"烟花三月下扬州",spots:[
+ {n:"瘦西湖",e:"🛶",d:"两堤花柳全依水，五亭桥与二十四桥。",t:"门票约100元 · 建议半天"},
+ {n:"个园",e:"🎋",d:"四季假山与万竿修竹，盐商园林。",t:"门票约45元 · 建议2小时"},
+ {n:"东关街",e:"🏮",d:"千年古街，藕粉圆子与酱菜。",t:"免费 · 建议晚上2小时"},
+ {n:"大明寺",e:"🛕",d:"鉴真东渡出发地，栖灵塔登高。",t:"门票约45元 · 建议2小时"}],
+ foods:[{n:"扬州炒饭",d:"粒粒分明配料丰"},{n:"蟹黄汤包",d:"吸管喝汤"},{n:"三丁包",d:"鸡丁肉丁笋丁"}],
+ routes:[{t:"Day 1 湖园线",d:"瘦西湖 → 大明寺 → 东关街"},{t:"Day 2 早茶线",d:"早茶 → 个园 → 何园"}],
+ tips:["早茶要早起排队","三月琼花最美"]},
+"泉州":{p:"福建",e:"🛕",tag:"半城烟火半城仙",spots:[
+ {n:"开元寺",e:"🛕",d:"东西塔与桑莲古迹，世遗核心。",t:"免费 · 建议2小时"},
+ {n:"西街",e:"🏮",d:"千年古街，面线糊与钟楼夜景。",t:"免费 · 建议晚上2小时"},
+ {n:"清源山",e:"⛰️",d:"老君岩道教石刻，俯瞰泉州。",t:"门票约70元 · 建议半天"},
+ {n:"蟳埔村",e:"🌸",d:"簪花围与蚵壳，渔女风情出片。",t:"免费 · 建议2小时"}],
+ foods:[{n:"面线糊",d:"糊而不烂早餐"},{n:"土笋冻",d:"闽南胶质冻"},{n:"姜母鸭",d:"姜香鸭肉滋补"}],
+ routes:[{t:"Day 1 古城线",d:"开元寺 → 西街 → 钟楼"},{t:"Day 2 山海线",d:"清源山 → 蟳埔村簪花"}],
+ tips:["蟳埔簪花围体验出片","世遗之城慢慢逛"]},
+"承德":{p:"河北",e:"🏯",tag:"皇家避暑山庄",spots:[
+ {n:"避暑山庄",e:"🏯",d:"世界最大皇家园林，山区湖区平原区。",t:"门票约130元 · 建议一天"},
+ {n:"普宁寺",e:"🛕",d:"大乘之阁千手观音，世界最大金漆木雕佛。",t:"门票约80元 · 建议2小时"},
+ {n:"小布达拉宫",e:"🏯",d:"普陀宗乘之庙，仿拉萨布达拉宫。",t:"门票约80元 · 建议2小时"},
+ {n:"磬锤峰",e:"⛰️",d:"棒槌山奇石，索道俯瞰山庄。",t:"门票约50元 · 建议半天"}],
+ foods:[{n:"驴打滚",d:"豆面糯米卷"},{n:"羊汤",d:"平泉羊汤鲜"},{n:"荞面饸饹",d:"坝上风味"}],
+ routes:[{t:"Day 1 山庄线",d:"避暑山庄一日"},{t:"Day 2 外庙线",d:"普宁寺 → 小布达拉宫"}],
+ tips:["山庄比想象大穿舒适鞋","夏天凉爽"]},
+"呼伦贝尔":{p:"内蒙古",e:"🐎",tag:"中国最美草原",spots:[
+ {n:"呼伦贝尔大草原",e:"🌾",d:"世界四大草原之一，一望无际绿浪。",t:"免费 · 建议一天"},
+ {n:"莫日格勒河",e:"🛶",d:"天下第一曲水，草原九曲十八弯。",t:"免费 · 建议半天"},
+ {n:"额尔古纳湿地",e:"🌿",d:"亚洲第一湿地，根河蜿蜒。",t:"门票约65元 · 建议半天"},
+ {n:"满洲里套娃广场",e:"🪆",d:"中俄蒙风情，巨大套娃与夜景。",t:"门票约148元 · 建议半天"}],
+ foods:[{n:"手把肉",d:"草原羊肉清水煮"},{n:"奶茶",d:"咸香蒙式奶茶"},{n:"烤羊腿",d:"外焦里嫩"}],
+ routes:[{t:"Day 1 草原线",d:"海拉尔 → 莫日格勒河 → 额尔古纳"},{t:"Day 2 边境线",d:"草原腹地 → 满洲里套娃夜景"}],
+ tips:["6-8月草最绿","包车环线最自由"]},
+"喀什":{p:"新疆",e:"🕌",tag:"不到喀什不算到新疆",spots:[
+ {n:"喀什古城",e:"🏘️",d:"活着的千年古城，土巷与手工艺。",t:"免费 · 建议半天"},
+ {n:"艾提尕尔清真寺",e:"🕌",d:"新疆最大清真寺，广场鸽子。",t:"门票约45元 · 建议1小时"},
+ {n:"香妃园",e:"🌸",d:"阿帕克霍加墓，香妃传说。",t:"门票约30元 · 建议2小时"},
+ {n:"百年老茶馆",e:"🍵",d:"古城百年茶馆，一壶茶看人间。",t:"免费 · 建议2小时"}],
+ foods:[{n:"烤包子",d:"馕坑皮脆肉香"},{n:"缸子肉",d:"搪瓷缸炖羊肉"},{n:"石榴汁",d:"鲜榨酸甜"}],
+ routes:[{t:"Day 1 古城线",d:"开城仪式 → 老茶馆 → 古城夜市"},{t:"Day 2 风情线",d:"香妃园 → 大巴扎"}],
+ tips:["开城仪式上午看","尊重当地习俗"]},
 };
 
 /* ===== 工具函数 ===== */
@@ -478,7 +685,7 @@ async function dbPut(rec){const d=await idb();return new Promise((res,rej)=>{con
 async function dbDel(id){const d=await idb();return new Promise((res,rej)=>{const tx=d.transaction('checkins','readwrite');tx.objectStore('checkins').delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
 
 /* ===== 全局状态 ===== */
-const state={city:localStorage.getItem('lvji-city')||'',raw:localStorage.getItem('lvji-raw')||'',tab:'spots',records:[],locating:false,locErr:'',q:'',filter:'all'};
+const state={city:localStorage.getItem('lvji-city')||'',raw:localStorage.getItem('lvji-raw')||'',tab:'spots',records:[],locating:false,locErr:'',q:'',filter:'all',days:JSON.parse(localStorage.getItem('lvji-days')||'{}')};
 
 /* ===== 定位与逆地理编码 ===== */
 function normCity(s){if(!s)return '';return String(s).replace(/(市|地区|盟|自治州|特别行政区|林区)$/,'').trim();}
@@ -511,6 +718,35 @@ function setCity(c,raw){state.city=c;state.raw=raw||c;localStorage.setItem('lvji
 const recsOf=city=>state.records.filter(r=>r.city===city);
 const doneSpots=city=>new Set(recsOf(city).map(r=>r.spot));
 const photoCount=rs=>rs.reduce((n,r)=>n+(r.photos?r.photos.length:0),0);
+
+/* ===== 按天数生成行程 ===== */
+const getDays=c=>state.days[c]||3;
+function setDays(c,n){n=Math.max(1,Math.min(7,n));state.days[c]=n;localStorage.setItem('lvji-days',JSON.stringify(state.days));render();}
+function planCity(city,n){
+  const c=CITIES[city];
+  const W=s=>/一天/.test(s.t)?2:/大半天/.test(s.t)?1.5:/半天/.test(s.t)?1:0.5;
+  const isN=s=>/晚|夜/.test(s.t);
+  const ds=c.spots.filter(s=>!isN(s)),ns=c.spots.filter(isN);
+  const bins=[];let cur=[],load=0;
+  for(const s of ds){const w=W(s);
+    if(load+w>2&&cur.length){bins.push(cur);cur=[];load=0;}
+    cur.push(s);load+=w;
+    if(load>=2){bins.push(cur);cur=[];load=0;}
+  }
+  if(cur.length)bins.push(cur);
+  const used=bins.slice(0,n),alt=bins.slice(n).flat();
+  const free=['睡到自然醒，找家本地咖啡馆或茶馆发呆','逛当地市集或博物馆，挑点伴手礼','周边小众一日游，或二刷最爱的那个地方','慢慢吃一顿告别大餐，整理这几天的照片'];
+  const days=[];
+  for(let i=0;i<n;i++){
+    const bin=used[i];let am,pm;
+    if(bin){
+      if(bin.length===1&&W(bin[0])>=2){am=bin[0].n+'（全天深度游）';pm='景区内自由安排 / 慢慢逛';}
+      else{am=bin[0].n;pm=bin.slice(1).map(s=>s.n).join(' + ')||'自由安排 / 咖啡馆小憩';}
+    }else{am=free[i%free.length];pm='自由安排';}
+    days.push({am,pm,night:ns.length?ns[i%ns.length].n:'美食街夜逛 / 自由安排',food:c.foods[i%c.foods.length].n});
+  }
+  return {days,alt};
+}
 
 /* ===== 图片压缩 ===== */
 function compress(file){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{const M=1280;let w=img.width,h=img.height;if(Math.max(w,h)>M){const k=M/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k);}const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(url);res(cv.toDataURL('image/jpeg',0.82));};img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('图片读取失败'));};img.src=url;});}
@@ -583,10 +819,25 @@ function viewGuide(){
        +'<button class="btn btn-teal btn-sm" data-act="checkin" data-spot="'+esc(s.n)+'">📸 '+(isDone?'再打卡':'打卡')+'</button></div></div>';
     }).join('');
     h+='<button class="custom-ck" data-act="custom-checkin">＋ 自定义地点打卡（咖啡馆 / 街角 / 任何你想记录的地方）</button>';
+    h+='<button class="custom-ck" data-act="tab" data-tab="routes">🗓️ 玩几天？按天数自动生成行程 →</button>';
   }else if(state.tab==='foods'){
     h+=c.foods.map(f=>'<div class="card food"><div class="e">🥢</div><div><h4>'+esc(f.n)+'</h4><p>'+esc(f.d)+'</p></div></div>').join('');
     h+='<div class="muted" style="text-align:center;margin-top:8px">看到想吃的店，直接高德搜名字就能导航过去</div>';
   }else if(state.tab==='routes'){
+    const n=getDays(state.city);
+    const pl=planCity(state.city,n);
+    h+='<div class="card planner"><h4>🗓️ 这次玩几天？</h4>'
+     +'<div class="stepper"><button data-act="days-minus" aria-label="减少天数">−</button><b>'+n+'</b><span>天</span><button data-act="days-plus" aria-label="增加天数">＋</button></div>'
+     +'<div class="pl-quick">'+[1,2,3,4,5,6,7].map(d=>'<button data-act="days-set" data-days="'+d+'" class="'+(d===n?'on':'')+'">'+d+'天</button>').join('')+'</div>'
+     +'<div class="pl-note">按景点建议时长自动排程：上午 + 下午 + 晚上，附每日美食推荐</div></div>';
+    h+=pl.days.map((d,i)=>'<div class="card route"><span class="day">Day '+(i+1)+'</span>'
+     +'<div class="pl-row"><span class="k">🌅 上午</span><span>'+esc(d.am)+'</span></div>'
+     +'<div class="pl-row"><span class="k">☀️ 下午</span><span>'+esc(d.pm)+'</span></div>'
+     +'<div class="pl-row"><span class="k">🌙 晚上</span><span>'+esc(d.night)+'</span></div>'
+     +'<div class="pl-row"><span class="k">🍜 美食</span><span>'+esc(d.food)+'</span></div></div>').join('');
+    if(pl.alt.length)h+='<div class="card tipitem"><span class="b">✦</span><span>时间紧凑，这些列为备选，下次再来：'+pl.alt.map(s=>esc(s.n)).join('、')+'</span></div>';
+    if(n===1)h+='<div class="card tipitem"><span class="b">✦</span><span>一天紧凑版只挑最精华，节奏放慢一点体验更好。</span></div>';
+    h+='<div class="fp-city serif" style="margin-top:18px">📖 经典路线参考</div>';
     h+=c.routes.map(r=>'<div class="card route"><span class="day">'+esc(r.t)+'</span><p>'+esc(r.d)+'</p></div>').join('');
     h+='<div class="muted" style="text-align:center;margin-top:8px">行程仅供参考，按体力和天气灵活调整</div>';
   }else{
@@ -685,6 +936,9 @@ document.addEventListener('click',async e=>{
   if(act==='go'){location.hash='#'+t.dataset.view;render();}
   else if(act==='locate')locate();
   else if(act==='tab'){state.tab=t.dataset.tab;render();}
+  else if(act==='days-minus')setDays(state.city,getDays(state.city)-1);
+  else if(act==='days-plus')setDays(state.city,getDays(state.city)+1);
+  else if(act==='days-set')setDays(state.city,+t.dataset.days);
   else if(act==='pick-city')setCity(t.dataset.city,t.dataset.city);
   else if(act==='checkin')openCheckin(state.city,t.dataset.spot,false);
   else if(act==='custom-checkin')openCheckin(state.city||state.raw||'未知城市','',true);
