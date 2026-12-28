@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f2ea">
+<title>旅迹 · 到一座城，留一张影</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;900&display=swap">
+<style>
+:root{
+  --paper:#f6f2ea; --card:#ffffff; --ink:#2b2620; --sub:#8a8177;
+  --coral:#ff6b4a; --coral-d:#e8532f; --teal:#1f8a70; --sun:#ffb347;
+  --line:#ece5d8; --shadow:0 6px 24px rgba(60,45,20,.08);
+  --r:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--paper); color:var(--ink); line-height:1.65;
+  background-image:radial-gradient(rgba(180,150,90,.07) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+.serif{font-family:"Noto Serif SC","Noto Sans SC",serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 110px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;border:none;cursor:pointer;background:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* ===== 顶栏 ===== */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(246,242,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:720px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.logo{font-size:20px;font-weight:900;letter-spacing:1px;display:flex;align-items:center;gap:8px}
+.logo .dot{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--coral),var(--sun));display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 3px 8px rgba(255,107,74,.35)}
+.topbar .slogan{font-size:11px;color:var(--sub);margin-left:auto;letter-spacing:2px}
+
+/* ===== 通用卡片 ===== */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid rgba(236,229,216,.7)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;font-weight:700;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:scale(.96)}
+.btn-main{background:linear-gradient(135deg,var(--coral),var(--coral-d));color:#fff;padding:13px 28px;font-size:16px;box-shadow:0 6px 18px rgba(255,107,74,.35)}
+.btn-ghost{border:1.5px solid var(--line);background:#fff;padding:9px 18px;font-size:13px;color:var(--ink)}
+.btn-teal{background:var(--teal);color:#fff;padding:9px 16px;font-size:13px}
+.btn-sm{padding:7px 14px;font-size:12.5px}
+.muted{color:var(--sub);font-size:12.5px}
+.tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;background:#f3ede1;color:#9a7b4f;font-weight:500}
+
+/* ===== 定位首页 ===== */
+.hero{position:relative;border-radius:22px;overflow:hidden;margin-top:18px;box-shadow:var(--shadow)}
+.hero img{width:100%;height:230px;object-fit:cover}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,10,0) 30%,rgba(30,20,10,.62))}
+.hero .tx{position:absolute;left:20px;bottom:16px;color:#fff}
+.hero .tx h1{font-size:26px;font-weight:900;letter-spacing:2px;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.hero .tx p{font-size:12.5px;opacity:.92;letter-spacing:1px}
+.locate-box{margin-top:18px;padding:26px 22px;text-align:center}
+.locate-box h2{font-size:19px;font-weight:900;margin-bottom:6px}
+.locate-box .muted{margin-bottom:18px}
+.locate-status{margin-top:14px;font-size:13px;color:var(--teal);min-height:20px}
+.locate-status.err{color:var(--coral-d)}
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:6px;animation:pu 1s infinite}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.25}}
+.privacy{margin-top:16px;font-size:11.5px;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:5px}
+.quick-cities{margin-top:22px}
+.quick-cities h3{font-size:14px;font-weight:700;margin-bottom:10px;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:500;box-shadow:0 2px 8px rgba(60,45,20,.05)}
+.chip:active{transform:scale(.95)}
+
+/* ===== 攻略页 ===== */
+.g-head{display:flex;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.g-city{font-size:22px;font-weight:900;display:flex;align-items:center;gap:8px}
+.g-city .e{font-size:24px}
+.g-head .ops{margin-left:auto;display:flex;gap:8px}
+.g-hero{position:relative;border-radius:20px;overflow:hidden;margin-top:12px;height:150px;box-shadow:var(--shadow)}
+.g-hero img{width:100%;height:100%;object-fit:cover}
+.g-hero .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px;color:#fff}
+.g-hero .tagline{font-size:15px;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.5);letter-spacing:1px}
+.g-hero .prog{margin-top:6px;font-size:12px;display:flex;align-items:center;gap:8px}
+.progbar{flex:0 0 110px;height:6px;border-radius:99px;background:rgba(255,255,255,.35);overflow:hidden}
+.progbar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),#ffe08a);border-radius:99px;transition:width .5s}
+.tabs{display:flex;gap:6px;margin:16px 0 12px;background:#efe8da;padding:5px;border-radius:14px}
+.tabs button{flex:1;padding:9px 0;border-radius:10px;font-size:14px;font-weight:700;color:var(--sub)}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(60,45,20,.1)}
+.spot{padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.spot .row{display:flex;gap:13px}
+.spot .ico{flex:0 0 46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#fff3e6,#ffe4d1);display:flex;align-items:center;justify-content:center;font-size:24px}
+.spot h4{font-size:16px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spot .d{font-size:13px;color:#5d564c;margin-top:3px}
+.spot .t{font-size:11.5px;color:var(--sub);margin-top:5px}
+.spot .acts{display:flex;gap:8px;margin-top:12px}
+.stamp{position:absolute;top:12px;right:12px;transform:rotate(8deg);border:2px dashed var(--teal);color:var(--teal);border-radius:10px;padding:2px 9px;font-size:11px;font-weight:900;letter-spacing:2px;opacity:.9;background:rgba(31,138,112,.06)}
+.stamp small{display:block;font-size:9px;letter-spacing:0;font-weight:500;text-align:center}
+.food{display:flex;gap:12px;padding:14px 16px;margin-bottom:10px;align-items:flex-start}
+.food .e{font-size:26px;flex:0 0 auto}
+.food h4{font-size:15px;font-weight:700}
+.food p{font-size:12.5px;color:#5d564c}
+.route{padding:16px;margin-bottom:12px}
+.route .day{display:inline-block;background:linear-gradient(135deg,var(--coral),var(--sun));color:#fff;font-size:12px;font-weight:900;padding:3px 12px;border-radius:999px;margin-bottom:8px}
+.route p{font-size:13.5px;color:#4c463d}
+.tipitem{display:flex;gap:10px;padding:12px 16px;margin-bottom:9px;font-size:13.5px;align-items:flex-start}
+.tipitem .b{color:var(--sun);font-weight:900}
+.custom-ck{width:100%;margin-top:6px;padding:14px;border:2px dashed #d8cdb9;border-radius:var(--r);color:var(--sub);font-size:14px;font-weight:700;background:rgba(255,255,255,.5)}
+.custom-ck:active{background:#fff}
+
+/* ===== 未收录城市 ===== */
+.fallback{padding:22px;margin-top:14px}
+.fallback h3{font-size:18px;font-weight:900;margin-bottom:4px}
+.linklist{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.linklist a{display:flex;align-items:center;gap:10px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;font-size:14px;font-weight:500;background:#fff}
+.linklist a .arr{margin-left:auto;color:var(--sub)}
+
+/* ===== 足迹页 ===== */
+.stats{display:flex;gap:10px;margin-top:16px}
+.stat{flex:1;padding:16px 8px;text-align:center}
+.stat b{font-size:26px;font-weight:900;background:linear-gradient(135deg,var(--coral),var(--sun));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat span{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.fp-tools{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap;align-items:center}
+.fp-tools select{font-family:inherit;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;background:#fff;color:var(--ink)}
+.fp-city{margin:18px 0 10px;font-size:16px;font-weight:900;display:flex;align-items:center;gap:8px}
+.fp-city .tag{font-weight:500}
+.rec{padding:14px;margin-bottom:12px}
+.rec .ph{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.rec .ph img{width:118px;height:118px;object-fit:cover;border-radius:12px;flex:0 0 auto;cursor:zoom-in}
+.rec .meta{display:flex;align-items:baseline;gap:8px;margin-top:10px;flex-wrap:wrap}
+.rec .meta h4{font-size:15px;font-weight:900}
+.rec .meta time{font-size:11.5px;color:var(--sub)}
+.rec .note{font-size:13px;color:#5d564c;margin-top:4px;white-space:pre-wrap}
+.rec .del{margin-left:auto;font-size:12px;color:#c9bfae;padding:4px 8px}
+.rec .del:active{color:var(--coral-d)}
+.empty{text-align:center;padding:50px 20px;color:var(--sub)}
+.empty .e{font-size:46px;margin-bottom:10px}
+.empty p{font-size:13.5px}
+
+/* ===== 城市列表 ===== */
+.search{margin-top:16px;display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;box-shadow:var(--shadow)}
+.search input{flex:1;border:none;outline:none;font-family:inherit;font-size:14px;background:none;color:var(--ink)}
+.citygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:16px}
+@media(min-width:560px){.citygrid{grid-template-columns:repeat(3,1fr)}}
+.ccard{padding:16px 14px;text-align:left;position:relative;transition:transform .12s}
+.ccard:active{transform:scale(.97)}
+.ccard .e{font-size:28px}
+.ccard h4{font-size:15.5px;font-weight:900;margin-top:6px}
+.ccard .p{font-size:11px;color:var(--sub)}
+.ccard .n{font-size:11px;color:var(--teal);margin-top:5px;font-weight:700}
+
+/* ===== 底部导航 ===== */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav .in{max-width:720px;margin:0 auto;display:flex}
+.nav button{flex:1;padding:9px 0 7px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--sub);font-weight:500}
+.nav button .i{font-size:21px;line-height:1}
+.nav button.on{color:var(--coral-d);font-weight:900}
+
+/* ===== 弹窗 ===== */
+.mask{position:fixed;inset:0;z-index:100;background:rgba(30,22,12,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;animation:fin .2s}
+@media(min-width:560px){.mask{align-items:center}}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+.modal{background:var(--paper);width:100%;max-width:520px;max-height:88vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:22px 20px 26px;animation:sup .25s}
+@media(min-width:560px){.modal{border-radius:22px}}
+@keyframes sup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.modal h3{font-size:18px;font-weight:900;display:flex;align-items:center;gap:8px}
+.modal .sub{font-size:12px;color:var(--sub);margin:2px 0 14px}
+.modal .x{margin-left:auto;font-size:20px;color:var(--sub);padding:2px 8px}
+.ck-input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font-family:inherit;font-size:14px;background:#fff;color:var(--ink);outline:none;margin-bottom:12px}
+.ck-input:focus{border-color:var(--coral)}
+textarea.ck-input{resize:vertical;min-height:70px}
+.upzone{border:2px dashed #d8cdb9;border-radius:14px;padding:20px;text-align:center;background:rgba(255,255,255,.6);cursor:pointer;margin-bottom:12px}
+.upzone .e{font-size:30px}
+.upzone p{font-size:13px;color:var(--sub);margin-top:4px}
+.previews{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.previews .pv{position:relative;width:86px;height:86px}
+.previews img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.previews .rm{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+.ck-save{width:100%;margin-top:4px}
+.ck-save[disabled]{opacity:.45;pointer-events:none}
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(15,10,5,.92);display:flex;align-items:center;justify-content:center;animation:fin .2s}
+.lightbox img{max-width:94vw;max-height:88vh;border-radius:10px}
+.lightbox .x{position:absolute;top:16px;right:18px;color:#fff;font-size:26px;padding:8px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:300;background:var(--ink);color:#fff;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:fin .2s;white-space:nowrap}
+.foot-note{margin-top:26px;font-size:11px;color:#b3a996;text-align:center;line-height:1.8}
+</style>
+</head>
+<body>
+
+<header class="topbar"><div class="in">
+  <div class="logo serif"><span class="dot">🧭</span>旅迹</div>
+  <span class="slogan">到一座城 · 留一张影</span>
+</div></header>
+
+<main class="wrap" id="app"></main>
+
+<nav class="nav"><div class="in">
+  <button data-act="go" data-view="guide" id="nv-guide"><span class="i">🗺️</span>当地攻略</button>
+  <button data-act="go" data-view="footprints" id="nv-footprints"><span class="i">📸</span>我的足迹</button>
+  <button data-act="go" data-view="cities" id="nv-cities"><span class="i">🏙️</span>城市大全</button>
+</div></nav>
+
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<input type="file" id="import-file" accept="application/json" style="display:none">
+
+<script>
+/* ================================================================
+   旅迹 · 定位旅游攻略 + 拍照打卡
+   定位：浏览器 Geolocation + BigDataCloud / Nominatim 逆地理编码
+   数据：照片与打卡记录仅存本机浏览器 IndexedDB，不上传任何服务器
+================================================================ */
+
+/* ===== 城市攻略数据（门票/时间为参考值，以官方当日公告为准） ===== */
+const CITIES = {
+"呼和浩特":{p:"内蒙古",e:"🐎",tag:"青城草原，烧麦飘香",spots:[
+ {n:"大召寺",e:"🛕",d:"明代格鲁派寺院，银佛、龙雕、壁画号称三绝，呼和浩特的城市原点。",t:"门票约35元 · 建议1-2小时"},
+ {n:"塞上老街",e:"🏮",d:"大召寺旁的明清风格老街，皮具、银器、奶食小店林立，傍晚最有味道。",t:"免费 · 建议1小时"},
+ {n:"内蒙古博物院",e:"🦕",d:"草原文明与恐龙化石的宝库，查干诺尔龙骨架震撼，需公众号提前预约。",t:"免费 · 建议2-3小时 · 周一闭馆"},
+ {n:"敕勒川草原",e:"🌾",d:"离市区最近的草原，夏季绿草如茵，日落时分风车与草浪同框。",t:"免费 · 建议半天"},
+ {n:"哈素海",e:"🛶",d:"土左旗的塞外西湖，芦苇荡与湖光，适合环湖骑行和吃鱼。",t:"门票约30元 · 建议半天"}],
+ foods:[{n:"烧麦",d:"羊肉大葱馅，皮薄如纸，按'两'卖，一两八个就够吃"},{n:"羊杂碎配焙子",d:"呼和浩特人的早餐灵魂，红汤羊杂泡焙子"},{n:"手把肉",d:"草原羊肉清水煮，蘸韭菜花，原汁原味"},{n:"蒙式奶茶奶皮子",d:"咸香奶茶泡奶皮子炒米，越喝越上头"}],
+ routes:[{t:"Day 1 城市线",d:"大召寺 → 塞上老街 → 伊斯兰风情街 → 晚上中山路商圈吃烧麦"},{t:"Day 2 草原线",d:"上午内蒙古博物院 → 下午敕勒川草原看日落"},{t:"Day 3 远郊线",d:"哈素海环湖骑行，或希拉穆仁草原一日游"}],
+ tips:["早晚温差大，夏天也带件外套","草原紫外线强，防晒霜帽子必备","博物院周一闭馆，记得提前在公众号预约"]},
+"北京":{p:"北京",e:"🏯",tag:"六朝古都，中轴气象",spots:[
+ {n:"故宫博物院",e:"🏯",d:"明清两代皇宫，世界最大木构建筑群，务必提前7天在官方渠道预约。",t:"旺季60元淡季40元 · 建议半天以上"},
+ {n:"天坛公园",e:"⛩️",d:"祈年殿三重蓝瓦圆顶，明清皇帝祭天之所，清晨有老北京晨练众生相。",t:"联票约34元 · 建议2-3小时"},
+ {n:"颐和园",e:"🛶",d:"昆明湖万寿山，皇家园林天花板，长廊彩绘值得细看。",t:"门票约30元 · 建议半天"},
+ {n:"八达岭长城",e:"🧱",d:"不到长城非好汉，德胜门877路直达或坐S2线，早去避人流。",t:"门票约40元 · 建议大半天"},
+ {n:"什刹海·南锣鼓巷",e:"🏮",d:"胡同、酒吧与湖景，傍晚后海散步最舒服。",t:"免费 · 建议2-3小时"}],
+ foods:[{n:"北京烤鸭",d:"果木挂炉，皮脆肉嫩，卷饼葱丝甜面酱"},{n:"炸酱面",d:"手擀面配小碗干炸，八样面码"},{n:"卤煮火烧",d:"重口味爱好者的心头好，肠肺火烧一锅烩"},{n:"豆汁儿配焦圈",d:"老北京认证饮品，酸香独特，慎重尝试"}],
+ routes:[{t:"Day 1 中轴线",d:"故宫 → 景山俯瞰紫禁城 → 前门大街"},{t:"Day 2 皇家园林",d:"颐和园 → 圆明园遗址 → 晚上什刹海"},{t:"Day 3 长城",d:"八达岭一日 → 回程奥体中心看鸟巢夜景"}],
+ tips:["故宫、国博等热门场馆都要提前预约，周一多闭馆","地铁四通八达，办张交通卡或刷码乘车","春秋最佳，夏天暴晒冬天干冷"]},
+"上海":{p:"上海",e:"🌃",tag:"魔都天际，梧桐烟火",spots:[
+ {n:"外滩",e:"🌃",d:"万国建筑博览群对望陆家嘴三件套，晚上七点后灯光全开最震撼。",t:"免费 · 建议1-2小时"},
+ {n:"豫园·城隍庙",e:"🏮",d:"江南古典园林与老城厢烟火，九曲桥拍照经典机位。",t:"豫园门票约40元 · 建议2-3小时"},
+ {n:"上海中心大厦",e:"🏙️",d:"632米中国第一高楼，118层观光厅俯瞰全城。",t:"观光票约180元 · 建议1-2小时"},
+ {n:"上海迪士尼",e:"🏰",d:"全球最大迪士尼城堡，创极速光轮必玩，提前购票早入园。",t:"门票约475元起 · 建议一整天"},
+ {n:"武康路梧桐区",e:"🌳",d:"武康大楼网红机位，安福路、乌鲁木齐中路小店漫步。",t:"免费 · 建议半天"}],
+ foods:[{n:"小笼包",d:"皮薄汁多，先开窗后喝汤"},{n:"生煎馒头",d:"底脆汤足，大壶春老字号"},{n:"本帮红烧肉",d:"浓油赤酱，甜糯入味"},{n:"葱油拌面",d:"简单却最见功力的一碗面"}],
+ routes:[{t:"Day 1 经典线",d:"豫园城隍庙 → 南京路步行街 → 外滩夜景"},{t:"Day 2 迪士尼",d:"全天迪士尼，晚上看烟花"},{t:"Day 3 梧桐区",d:"武康路 → 安福路 → 新天地"}],
+ tips:["迪士尼提前在官方App购票预约，早到一小时多玩两个项目","地铁覆盖几乎所有景点","外滩周末人流大，注意错峰"]},
+"西安":{p:"陕西",e:"🏺",tag:"十三朝古都，长安夜色",spots:[
+ {n:"秦始皇兵马俑",e:"🏺",d:"世界第八大奇迹，一号坑军阵震撼，建议请讲解或租导览。",t:"门票约120元 · 建议半天 · 需预约"},
+ {n:"西安城墙",e:"🧱",d:"中国保存最完整的古城墙，租辆自行车骑一圈13.7公里。",t:"门票约54元 · 建议2-3小时"},
+ {n:"大唐不夜城",e:"🏮",d:"大雁塔脚下的盛唐灯海，不倒翁小姐姐与夜景绝配。",t:"免费 · 建议晚上2-3小时"},
+ {n:"陕西历史博物馆",e:"🏛️",d:"给我一天，还你万年，何家村窖藏大唐遗宝必看。",t:"免费需预约 · 建议3小时 · 周一闭馆"},
+ {n:"洒金桥·回民街",e:"🍢",d:"本地人更爱洒金桥，泡馍糊辣汤蛋菜夹馍一路吃过去。",t:"免费 · 建议2小时"}],
+ foods:[{n:"羊肉泡馍",d:"自己掰馍才地道，掰得越小越入味"},{n:"肉夹馍",d:"腊汁肉夹白吉馍，肥瘦相间最香"},{n:"biangbiang面",d:"裤带面油泼辣子，一个字写尽陕西"},{n:"甑糕",d:"糯米红枣芸豆蒸制，甜糯早餐"}],
+ routes:[{t:"Day 1  city线",d:"城墙骑行 → 钟鼓楼 → 洒金桥觅食 → 晚上大唐不夜城"},{t:"Day 2 东线",d:"兵马俑 → 华清宫 → 回市区看长恨歌演出（冬季停演）"},{t:"Day 3 博物馆",d:"陕西历史博物馆 → 大雁塔 → 大唐芙蓉园"}],
+ tips:["兵马俑在临潼，火车站东广场游5路直达，谨防黑车","陕历博预约火爆，提前几天蹲点","面食分量大，两人分一碗能多吃几样"]},
+"成都":{p:"四川",e:"🐼",tag:"天府之国，巴适得板",spots:[
+ {n:"大熊猫繁育研究基地",e:"🐼",d:"看滚滚吃竹子打滚，早上七点半入园熊猫最活跃。",t:"门票约55元 · 建议半天 · 需预约"},
+ {n:"宽窄巷子",e:"🏮",d:"清代少城遗存，宽巷子闲生活窄巷子慢生活，掏耳朵体验一绝。",t:"免费 · 建议2小时"},
+ {n:"武侯祠·锦里",e:"⛩️",d:"三国圣地红墙竹影，隔壁锦里夜景红灯笼出片。",t:"武侯祠约50元 · 建议3小时"},
+ {n:"都江堰·青城山",e:"⛰️",d:"两千年水利工程奇迹，青城天下幽，城际高铁半小时直达。",t:"都江堰约80元 · 建议一天"},
+ {n:"春熙路·太古里",e:"🛍️",d:"IFS爬墙熊猫打卡，太古里大慈寺古今同框。",t:"免费 · 建议半天"}],
+ foods:[{n:"火锅",d:"牛油红锅毛肚鸭肠，微辣是最后的倔强"},{n:"串串香",d:"数签签的快乐，冷锅热锅都巴适"},{n:"担担面",d:"肉臊红油芽菜，一两起点"},{n:"兔头",d:"麻辣五香双流老妈兔头，勇敢者的美味"}],
+ routes:[{t:"Day 1 熊猫线",d:"熊猫基地早起 → 文殊院 → 宽窄巷子 → 晚上九眼桥"},{t:"Day 2 三国线",d:"武侯祠锦里 → 杜甫草堂 → 春熙路太古里"},{t:"Day 3 山水线",d:"都江堰青城山一日游"}],
+ tips:["熊猫基地一定早去，上午熊猫活跃下午全在睡","吃辣量力而行，备点酸奶唯怡","周边高铁方便，乐山峨眉可加一天"]},
+"重庆":{p:"重庆",e:"🌉",tag:"8D魔幻，山城夜景",spots:[
+ {n:"洪崖洞",e:"🏮",d:"吊脚楼群夜景如千与千寻，19:30后亮灯，千厮门大桥上拍全景。",t:"免费 · 建议晚上2小时"},
+ {n:"李子坝轻轨穿楼",e:"🚝",d:"2号线列车从居民楼中穿过，观景平台拍'吃轻轨'错位照。",t:"免费 · 建议半小时"},
+ {n:"磁器口古镇",e:"🏘️",d:"千年水码头，陈麻花毛血旺，早去避开人潮。",t:"免费 · 建议2-3小时"},
+ {n:"长江索道",e:"🚡",d:"万里长江第一条空中走廊，轿厢里看两江交汇。",t:"单程约20元 · 建议1小时"},
+ {n:"解放碑·八一好吃街",e:"🍢",d:"山城中心地标，好吃街从街头吃到街尾。",t:"免费 · 建议2小时"}],
+ foods:[{n:"九宫格火锅",d:"牛油老火锅，毛肚七上八下"},{n:"重庆小面",d:"二两起挑，麻辣鲜香早餐标配"},{n:"酸辣粉",d:"红薯粉酸辣弹牙，解放碑排队王"},{n:"山城小汤圆",d:"解辣神器，芝麻馅心"}],
+ routes:[{t:"Day 1 渝中线",d:"解放碑 → 八一好吃街 → 长江索道 → 晚上洪崖洞"},{t:"Day 2 魔幻线",d:"李子坝 → 鹅岭二厂 → 磁器口 → 南山一棵树看夜景"}],
+ tips:["导航显示50米可能要爬20层楼，问路比导航靠谱","穿最舒服的鞋，山城没有平路","夏天是火炉，春秋最宜"]},
+"杭州":{p:"浙江",e:"🛶",tag:"人间天堂，湖山入画",spots:[
+ {n:"西湖",e:"🛶",d:"断桥残雪苏堤春晓，租辆自行车环湖或坐手划船，免费的世界遗产。",t:"免费 · 建议大半天"},
+ {n:"灵隐寺·飞来峰",e:"🛕",d:"千年古刹香火鼎盛，飞来峰石窟造像值得细看，早去清净。",t:"飞来峰45元+灵隐30元 · 建议3小时"},
+ {n:"西溪湿地",e:"🌿",d:"城市里的水乡泽国，摇橹船穿行芦苇荡。",t:"门票约80元 · 建议半天"},
+ {n:"河坊街·南宋御街",e:"🏮",d:"明清仿古街区，定胜糕葱包桧，晚上灯笼亮起更有味。",t:"免费 · 建议2小时"},
+ {n:"龙井村",e:"🍵",d:"西湖龙井原产地，茶山步道清新，春季可看炒茶。",t:"免费 · 建议半天"}],
+ foods:[{n:"西湖醋鱼",d:"草鱼糖醋芡汁，楼外楼老字号"},{n:"东坡肉",d:"慢火少水，肥而不腻"},{n:"龙井虾仁",d:"茶香入馔，清明前最嫩"},{n:"片儿川",d:"雪菜笋片肉丝面，杭州人的早餐"}],
+ routes:[{t:"Day 1 西湖线",d:"断桥 → 白堤 → 孤山 → 苏堤 → 晚上音乐喷泉"},{t:"Day 2 禅茶线",d:"灵隐寺 → 龙井村 → 九溪烟树"},{t:"Day 3 湿地线",d:"西溪湿地 → 河坊街夜市"}],
+ tips:["西湖环湖骑行最舒服，节假日部分路段限行","灵隐寺早去，旅行团九点后到","春天赏花秋天赏桂，四季皆宜"]},
+"南京":{p:"江苏",e:"🍁",tag:"六朝金粉，梧桐满城",spots:[
+ {n:"中山陵",e:"⛰️",d:"392级台阶致敬伟人，紫金山巅俯瞰全城，免费需预约。",t:"免费需预约 · 建议3小时 · 周一闭馆"},
+ {n:"夫子庙·秦淮河",e:"🏮",d:"烟笼寒水月笼沙，晚上坐画舫看两岸灯影。",t:"街区免费 · 建议晚上2-3小时"},
+ {n:"南京博物院",e:"🏛️",d:"中国三大博物馆之一，民国馆沉浸式穿越。",t:"免费需预约 · 建议3小时 · 周一闭馆"},
+ {n:"总统府",e:"🏛️",d:"六百年历史轴线，从两江总督府到民国总统府。",t:"门票约35元 · 建议2-3小时"},
+ {n:"玄武湖",e:"🛶",d:"城墙脚下的皇家湖泊，环湖步道看紫峰大厦倒影。",t:"免费 · 建议2小时"}],
+ foods:[{n:"盐水鸭",d:"皮白肉嫩，中秋前后桂花鸭最肥"},{n:"鸭血粉丝汤",d:"鸭杂全家福，回味悠长"},{n:"小笼包",d:"鸡鸣汤包甜口卤汁"},{n:"梅花糕",d:"豆沙馅糯米糕，夫子街边现做"}],
+ routes:[{t:"Day 1 钟山线",d:"中山陵 → 明孝陵神道 → 美龄宫"},{t:"Day 2 民国线",d:"总统府 → 南京博物院 → 晚上夫子庙秦淮河"}],
+ tips:["南博和中山陵都要提前预约，周一闭馆","秋天梧桐黄叶最美","地铁直达主要景点"]},
+"苏州":{p:"江苏",e:"🏯",tag:"园林之城，小桥流水",spots:[
+ {n:"拙政园",e:"🏯",d:"中国四大名园之首，移步换景的江南园林教科书。",t:"门票约70元 · 建议2-3小时 · 需预约"},
+ {n:"苏州博物馆",e:"🏛️",d:"贝聿铭封山之作，片石假山与光影几何，免费需提前预约。",t:"免费需预约 · 建议2小时 · 周一闭馆"},
+ {n:"平江路",e:"🛶",d:"一条平江路半部姑苏史，摇橹船与评弹声。",t:"免费 · 建议2-3小时"},
+ {n:"金鸡湖",e:"🌃",d:"现代苏州封面，东方之门'大秋裤'与音乐喷泉夜景。",t:"免费 · 建议晚上2小时"},
+ {n:"同里古镇",e:"🏘️",d:"醇正水乡退思园，比周庄人少，地铁4号线可达。",t:"门票约100元 · 建议半天"}],
+ foods:[{n:"松鼠鳜鱼",d:"形似松鼠酸甜酥脆，苏帮菜头牌"},{n:"苏式汤面",d:"焖肉爆鱼浇头，头汤面最鲜"},{n:"生煎",d:"哑巴生煎皮脆汁多"},{n:"糖粥",d:"赤豆糊糯米粥，潘玉麟糖粥摊"}],
+ routes:[{t:"Day 1 园林线",d:"拙政园 → 苏州博物馆 → 平江路 → 晚上观前街"},{t:"Day 2 水乡线",d:"同里古镇半日 → 金鸡湖夜景"}],
+ tips:["苏博预约紧俏，提前几天抢","园林早开门就进，避开旅行团","苏州站离古城近，苏州北站远"]},
+"天津":{p:"天津",e:"🎡",tag:"海河之滨，曲艺之乡",spots:[
+ {n:"天津之眼",e:"🎡",d:"建在桥上的摩天轮，夜晚海河灯光尽收眼底。",t:"门票约70元 · 建议1小时"},
+ {n:"五大道",e:"🏛️",d:"万国建筑博览会，民园广场马车与海棠花。",t:"免费 · 建议2-3小时"},
+ {n:"意式风情区",e:"🍝",d:"亚洲最大意大利风格建筑群，梁启超故居在其中。",t:"免费 · 建议2小时"},
+ {n:"古文化街",e:"🏮",d:"天后宫与泥人张，杨柳青年画买伴手礼。",t:"免费 · 建议2小时"},
+ {n:"瓷房子",e:"🏺",d:"贴满古瓷片的法式小楼，魔幻又震撼。",t:"门票约50元 · 建议1小时"}],
+ foods:[{n:"煎饼果子",d:"认准绿豆面摊，加馃箅儿才正宗"},{n:"狗不理包子",d:"百年老字号，尝鲜即可"},{n:"耳朵眼炸糕",d:"糯米豆沙外脆里糯"},{n:"锅巴菜",d:"天津独有早餐，卤汁锅巴"}],
+ routes:[{t:"Day 1 海河线",d:"古文化街 → 意风区 → 晚上海河游船+天津之眼"},{t:"Day 2 洋楼线",d:"五大道 → 瓷房子 → 滨江道"}],
+ tips:["煎饼果子别加生菜火腿，本地人会皱眉","海河夜景值得专门留一晚","听一场茶馆相声才算来过天津"]},
+"广州":{p:"广东",e:"🥟",tag:"千年商都，食在广州",spots:[
+ {n:"广州塔",e:"🗼",d:"小蛮腰600米，摩天轮与极速云霄，夜景灯光秀。",t:"观光票约150元起 · 建议2小时"},
+ {n:"沙面岛",e:"🏛️",d:"珠江上的欧陆风情小岛，百年榕树与领事馆旧址。",t:"免费 · 建议2小时"},
+ {n:"陈家祠",e:"⛩️",d:"岭南建筑艺术明珠，木雕砖雕陶塑令人叹服。",t:"门票约10元 · 建议2小时"},
+ {n:"永庆坊·上下九",e:"🏮",d:"西关骑楼老街活化样本，李小龙祖屋与粤剧博物馆。",t:"免费 · 建议半天"},
+ {n:"越秀公园",e:"🐏",d:"五羊石像广州城徽，镇海楼广州博物馆。",t:"免费 · 建议2小时"}],
+ foods:[{n:"广式早茶",d:"虾饺烧卖凤爪肠粉，一盅两件叹世界"},{n:"肠粉",d:"布拉肠滑嫩，酱油是灵魂"},{n:"双皮奶",d:"水牛奶双层奶皮，南信老字号"},{n:"煲仔饭",d:"腊味锅巴焦香，冬天最治愈"}],
+ routes:[{t:"Day 1 老广线",d:"早茶 → 陈家祠 → 永庆坊 → 沙面 → 晚上珠江夜游"},{t:"Day 2 现代线",d:"越秀公园 → 北京路 → 广州塔夜景"}],
+ tips:["早茶10点前到不用排长队","夏季湿热多雨，带伞","地铁APM线直达广州塔"]},
+"厦门":{p:"福建",e:"🏝️",tag:"海上花园，文艺慢城",spots:[
+ {n:"鼓浪屿",e:"🏝️",d:"钢琴之岛万国建筑，日光岩俯瞰全岛，船票提前在官方渠道买。",t:"船票约35元起 · 建议大半天"},
+ {n:"厦门大学",e:"🎓",d:"中国最美大学之一，芙蓉隧道涂鸦，需提前预约入校。",t:"免费需预约 · 建议2小时"},
+ {n:"环岛路",e:"🚲",d:"椰风寨到曾厝垵的海岸线，租辆自行车追海风。",t:"免费 · 建议半天"},
+ {n:"南普陀寺",e:"🛕",d:"闽南名刹背靠五老峰，素饼是招牌伴手礼。",t:"免费 · 建议2小时"},
+ {n:"曾厝垵",e:"🍢",d:"文艺渔村小吃街，晚上最热闹。",t:"免费 · 建议2小时"}],
+ foods:[{n:"沙茶面",d:"花生酱香汤头，加料随心"},{n:"海蛎煎",d:"地瓜粉裹海蛎，蘸甜辣酱"},{n:"土笋冻",d:"闽南特色胶质冻，勇敢者挑战"},{n:"花生汤",d:"黄则和花生汤配油条"}],
+ routes:[{t:"Day 1 海岛线",d:"鼓浪屿一日 → 晚上中山路"},{t:"Day 2 海岸线",d:"南普陀 → 厦大 → 环岛路骑行 → 曾厝垵"}],
+ tips:["鼓浪屿船票旺季提前几天买，东渡邮轮中心出发","厦大预约限流，约不上可逛外围","夏天台风季关注天气"]},
+"青岛":{p:"山东",e:"🍺",tag:"红瓦绿树，碧海蓝天",spots:[
+ {n:"栈桥",e:"🌉",d:"百年栈桥伸入海中，回澜阁与海鸥同框，冬季海鸥成群。",t:"免费 · 建议1小时"},
+ {n:"八大关",e:"🏛️",d:"万国建筑与梧桐大道，花石楼公主楼，秋天银杏金黄。",t:"免费 · 建议2-3小时"},
+ {n:"崂山",e:"⛰️",d:"海上第一名山，仰口线山海相连最壮观。",t:"门票约90元起 · 建议一天"},
+ {n:"青岛啤酒博物馆",e:"🍺",d:"百年酒厂原址，门票含原浆和纯生品鉴。",t:"门票约60元 · 建议2小时"},
+ {n:"金沙滩",e:"🏖️",d:"亚洲第一滩，沙细如粉，夏季啤酒节主会场。",t:"免费 · 建议半天"}],
+ foods:[{n:"辣炒蛤蜊",d:"青岛人的深夜食堂标配"},{n:"鲅鱼水饺",d:"胶东特色，鱼肉鲜嫩"},{n:"原浆啤酒",d:"塑料袋装啤酒才是本地姿势"},{n:"烤鱿鱼",d:"王姐烧烤大鱿鱼"}],
+ routes:[{t:"Day 1 老城线",d:"栈桥 → 天主教堂 → 大学路网红墙 → 信号山日落"},{t:"Day 2 山海线",d:"崂山仰口一日 → 晚上台东夜市"},{t:"Day 3 海岸线",d:"八大关 → 五四广场 → 奥帆中心夜景"}],
+ tips:["夏季浒苔影响海水浴场，出行前看预报","7-8月啤酒节人多房贵","海边风大，备件外套"]},
+"大连":{p:"辽宁",e:"⚓",tag:"浪漫之都，北方明珠",spots:[
+ {n:"星海广场",e:"🌊",d:"亚洲最大城市广场，百年城雕与跨海大桥夜景。",t:"免费 · 建议2小时"},
+ {n:"滨海路",e:"🛤️",d:"依山傍海的观光路，北大桥到燕窝岭徒步段最美。",t:"免费 · 建议半天"},
+ {n:"老虎滩海洋公园",e:"🐬",d:"极地馆白鲸海豚表演，珊瑚馆梦幻。",t:"门票约210元 · 建议大半天"},
+ {n:"东港威尼斯水城",e:"🛶",d:"欧式建筑与贡多拉，晚上音乐喷泉。",t:"免费 · 建议2小时"},
+ {n:"旅顺口",e:"⚓",d:"半部中国近代史，白玉山塔与军港，地铁12号线可达。",t:"部分景点收费 · 建议半天"}],
+ foods:[{n:"焖子",d:"地瓜粉煎制蘸蒜泥麻酱"},{n:"海鲜烧烤",d:"烤海肠烤生蚝，夏夜标配"},{n:"咸鱼饼子",d:"渔家老味道，玉米饼配咸鱼"},{n:"铁板鱿鱼",d:"大连街头小吃之王"}],
+ routes:[{t:"Day 1 海岸线",d:"星海广场 → 滨海路徒步 → 东港夜景"},{t:"Day 2 海洋线",d:"老虎滩一日 → 晚上中山广场老建筑"}],
+ tips:["海风大，夏天也带薄外套","滨海路选段徒步，全程太长","6-9月最宜，冬季海风刺骨"]},
+"哈尔滨":{p:"黑龙江",e:"❄️",tag:"冰城夏都，东方莫斯科",spots:[
+ {n:"冰雪大世界",e:"🧊",d:"冬季限定冰雪王国，下午入园白天夜景一次看全，大滑梯要排队。",t:"冬季门票约300元 · 建议半天 · 12月下旬-2月"},
+ {n:"中央大街",e:"🏛️",d:"百年面包石路，欧式建筑博物馆，马迭尔冰棍零下二十度也要吃。",t:"免费 · 建议2-3小时"},
+ {n:"圣索菲亚教堂",e:"⛪",d:"拜占庭式绿顶教堂，白天喂鸽子夜晚灯光梦幻。",t:"外观免费 · 建议1小时"},
+ {n:"太阳岛雪博会",e:"⛄",d:"巨型雪雕艺术展，与冰雪大世界隔江相望。",t:"冬季门票约240元 · 建议半天"},
+ {n:"松花江冰面",e:"⛸️",d:"冬季江面结冰成游乐场，冰爬犁雪圈随便玩。",t:"免费 · 项目另收费"}],
+ foods:[{n:"马迭尔冰棍",d:"百年配方奶香浓郁，冬天吃才正宗"},{n:"锅包肉",d:"酸甜酥脆，哈尔滨是发源地"},{n:"秋林红肠",d:"果木熏制蒜香，伴手礼首选"},{n:"俄式西餐",d:"华梅西餐厅罐焖牛肉"}],
+ routes:[{t:"Day 1 冰城线",d:"中央大街 → 索菲亚教堂 → 松花江冰面 → 晚上冰雪大世界"},{t:"Day 2 雪雕线",d:"太阳岛雪博会 → 东北虎林园 → 老道外巴洛克街区"}],
+ tips:["12月下旬到2月是冰雪季，气温-20℃起步，羽绒服雪地靴暖宝宝全副武装","手机贴暖宝宝防冻关机","冰雪大世界下午3点入园性价比最高"]},
+"长沙":{p:"湖南",e:"🌶️",tag:"星城烟火，快乐之都",spots:[
+ {n:"岳麓山·岳麓书院",e:"⛰️",d:"惟楚有材于斯为盛，千年书院与爱晚亭红叶。",t:"山免费书院约40元 · 建议半天"},
+ {n:"橘子洲",e:"🍊",d:"湘江心的长岛，青年毛泽东雕像，小火车代步，节假日或有烟花。",t:"免费 · 建议3小时"},
+ {n:"湖南博物院",e:"🏛️",d:"马王堆汉墓辛追夫人与素纱襌衣，免费需提前预约。",t:"免费需预约 · 建议3小时 · 周一闭馆"},
+ {n:"太平街·坡子街",e:"🍢",d:"臭豆腐糖油粑粑茶颜悦色，从街头吃到街尾。",t:"免费 · 建议2-3小时"},
+ {n:"超级文和友",e:"🏮",d:"复刻80年代老长沙市井，拍照吃饭两不误。",t:"免费进入 · 建议2小时"}],
+ foods:[{n:"臭豆腐",d:"黑色经典外脆里嫩，闻着臭吃着香"},{n:"糖油粑粑",d:"糯米红糖焦香，趁热吃"},{n:"口味虾",d:"夏夜小龙虾配啤酒"},{n:"茶颜悦色",d:"幽兰拿铁声声乌龙，长沙限定快乐"}],
+ routes:[{t:"Day 1 湘江线",d:"岳麓山 → 岳麓书院 → 橘子洲 → 晚上太平街"},{t:"Day 2 博物线",d:"湖南博物院 → 烈士公园 → 坡子街 → 解放西夜景"}],
+ tips:["湘博预约火爆，提前几天蹲","吃辣备酸奶，微辣也很辣","夏天炎热，春秋最佳"]},
+"武汉":{p:"湖北",e:"🌸",tag:"江城樱花，九省通衢",spots:[
+ {n:"黄鹤楼",e:"🏯",d:"天下江山第一楼，登顶看长江大桥与三镇风光。",t:"门票约70元 · 建议2小时"},
+ {n:"东湖绿道",e:"🚲",d:"中国最大城中湖，租辆自行车环湖，磨山樱园春季必去。",t:"免费 · 建议半天"},
+ {n:"湖北省博物馆",e:"🏛️",d:"越王勾践剑与曾侯乙编钟，编钟演奏别错过。",t:"免费需预约 · 建议3小时 · 周一闭馆"},
+ {n:"武汉长江大桥",e:"🌉",d:"万里长江第一桥，步行过江看两江夜色，或坐轮渡更便宜。",t:"免费 · 建议1-2小时"},
+ {n:"昙华林·户部巷",e:"🏮",d:"文艺老街与过早一条街，热干面豆皮面窝。",t:"免费 · 建议2-3小时"}],
+ foods:[{n:"热干面",d:"芝麻酱拌碱面，过早灵魂"},{n:"三鲜豆皮",d:"老通城豆皮蛋香糯米鲜"},{n:"鸭脖",d:"精武路啃鸭脖，麻辣回甜"},{n:"面窝",d:"米浆炸制外脆里软"}],
+ routes:[{t:"Day 1 江城线",d:"黄鹤楼 → 户部巷 → 长江大桥步行 → 晚上江汉路"},{t:"Day 2 东湖线",d:"湖北省博 → 东湖绿道骑行 → 楚河汉街"}],
+ tips:["3月樱花季武大东湖需预约，人山人海","轮渡过江只要几块钱，比打车有味道","夏天火炉，春秋最宜"]},
+"昆明":{p:"云南",e:"🌺",tag:"春城无处不飞花",spots:[
+ {n:"滇池·海埂大坝",e:"🕊️",d:"冬季西伯利亚红嘴鸥如约而至，喂海鸥是春城限定浪漫。",t:"免费 · 建议2小时 · 11月-3月"},
+ {n:"石林",e:"🪨",d:"两亿年喀斯特奇观，阿诗玛的故乡，高铁到石林西站。",t:"门票约130元 · 建议大半天"},
+ {n:"翠湖公园",e:"🌿",d:"城心碧玉，冬季海鸥夏季荷花，周边陆军讲武堂。",t:"免费 · 建议2小时"},
+ {n:"斗南花市",e:"💐",d:"亚洲最大鲜花交易市场，晚上对手交易，白菜价买花。",t:"免费 · 建议晚上2小时"},
+ {n:"云南民族村",e:"🏘️",d:"25个民族村寨微缩，泼水节火把节体验。",t:"门票约90元 · 建议半天"}],
+ foods:[{n:"过桥米线",d:"滚汤现烫，建新园老字号"},{n:"汽锅鸡",d:"蒸汽凝汤，原汁原味"},{n:"鲜花饼",d:"玫瑰入馅，嘉华现烤"},{n:"野生菌火锅",d:"6-9月菌子季，务必煮熟"}],
+ routes:[{t:"Day 1 春城线",d:"翠湖 → 陆军讲武堂 → 云南大学 → 晚上斗南花市"},{t:"Day 2 滇池线",d:"海埂大坝喂海鸥 → 西山龙门俯瞰滇池"},{t:"Day 3 石林线",d:"石林一日往返"}],
+ tips:["四季如春但紫外线强，防晒必备","11月到次年3月才有海鸥","菌子虽鲜，一定煮熟煮透"]},
+"大理":{p:"云南",e:"🌊",tag:"风花雪月，苍洱之间",spots:[
+ {n:"洱海",e:"🌊",d:"环湖130公里，电动车或自驾，S湾、海舌公园、小普陀都是机位。",t:"免费 · 建议一天"},
+ {n:"大理古城",e:"🏯",d:"南诏古国遗韵，人民路洋人街，晚上酒吧民谣。",t:"免费 · 建议半天"},
+ {n:"崇圣寺三塔",e:"🛕",d:"千年三塔倒影公园拍倒影，大理的地标。",t:"门票约75元 · 建议2小时"},
+ {n:"双廊",e:"🏘️",d:"洱海东岸艺术小镇，杨丽萍太阳宫，海景咖啡馆。",t:"免费 · 建议半天"},
+ {n:"苍山",e:"⛰️",d:"洗马潭大索道直上3900米，玉带云游路徒步。",t:"索道往返约300元 · 建议半天"}],
+ foods:[{n:"乳扇",d:"牛奶制成薄片，烤着吃炸着吃"},{n:"饵丝",d:"大米制品，巍山耙肉饵丝"},{n:"酸辣鱼",d:"洱海鱼配木瓜酸，白族风味"},{n:"喜洲粑粑",d:"破酥粑粑甜咸两味"}],
+ routes:[{t:"Day 1 古城线",d:"大理古城 → 崇圣寺三塔 → 晚上人民路"},{t:"Day 2 环海线",d:"电动车环洱海：才村 → 喜洲 → 双廊 → 小普陀"},{t:"Day 3 苍山线",d:"苍山索道 → 寂照庵多肉庭院"}],
+ tips:["环洱海电动车注意电量，半路没电很狼狈","高原紫外线强，防晒帽子墨镜","古城晚上比白天热闹"]},
+"丽江":{p:"云南",e:"🏔️",tag:"雪山古城，纳西风情",spots:[
+ {n:"丽江古城",e:"🏮",d:"世界文化遗产，四方街大水车，夜晚酒吧街与清晨空巷两副面孔。",t:"古城维护费50元 · 建议大半天"},
+ {n:"玉龙雪山",e:"🏔️",d:"北半球最南雪山，大索道直上4680米冰川公园，票要提前抢。",t:"进山费100元+大索道120元 · 建议一天"},
+ {n:"蓝月谷",e:"💧",d:"雪山脚下的蒂芙尼蓝湖水，白水河钙化池如梦似幻。",t:"含在玉龙雪山景区 · 建议2小时"},
+ {n:"束河古镇",e:"🏘️",d:"比大研安静的茶马古镇，青龙桥九鼎龙潭。",t:"免费 · 建议半天"},
+ {n:"泸沽湖",e:"🛶",d:"摩梭女儿国，猪槽船与水性杨花，车程约4小时建议住一晚。",t:"门票约70元 · 建议两天"}],
+ foods:[{n:"腊排骨火锅",d:"象山市场老字号，风干排骨炖煮"},{n:"鸡豆凉粉",d:"纳西特色，煎着吃更香"},{n:"纳西烤鱼",d:"洱海鲫鱼炭火烤制"},{n:"酥油茶",d:"高原能量饮品，咸口"}],
+ routes:[{t:"Day 1 古城线",d:"丽江古城 → 木府 → 狮子山万古楼看全景"},{t:"Day 2 雪山线",d:"玉龙雪山大索道 → 蓝月谷 → 印象丽江演出"},{t:"Day 3-4 泸沽湖",d:"泸沽湖两日：里格半岛 → 草海走婚桥"}],
+ tips:["海拔2400-4680米，备氧气瓶防高反，别剧烈运动","雪山大索道票提前在官方渠道抢","古城维护费部分景点查验"]},
+"三亚":{p:"海南",e:"🏖️",tag:"椰风海韵，度假天堂",spots:[
+ {n:"亚龙湾",e:"🏖️",d:"天下第一湾，沙白水清，酒店沙滩躺平首选。",t:"免费 · 建议半天"},
+ {n:"蜈支洲岛",e:"🤿",d:"中国马尔代夫，潜水胜地，船票门票提前买。",t:"门票船票约144元 · 建议一天"},
+ {n:"南山文化旅游区",e:"🛕",d:"108米海上观音震撼，素斋有名。",t:"门票约129元 · 建议半天"},
+ {n:"天涯海角",e:"🪨",d:"天涯石海角石，浪漫地标打卡。",t:"门票约68元 · 建议2小时"},
+ {n:"三亚湾椰梦长廊",e:"🌅",d:"二十里椰林海岸，日落时分最美，市区步行可达。",t:"免费 · 建议傍晚2小时"}],
+ foods:[{n:"文昌鸡",d:"海南四大名菜之首，白切蘸料"},{n:"清补凉",d:"椰奶底十几种配料，解暑神器"},{n:"海鲜加工",d:"第一市场买海鲜找加工店，先看评价"},{n:"椰子鸡火锅",d:"三个椰子一只鸡，清甜"}],
+ routes:[{t:"Day 1 海湾线",d:"亚龙湾躺平 → 晚上椰梦长廊日落"},{t:"Day 2 海岛线",d:"蜈支洲岛一日潜水"},{t:"Day 3 文化线",d:"南山 → 天涯海角 → 第一市场海鲜"}],
+ tips:["防晒SPF50起步，两小时补一次","海鲜市场防宰，认准明码标价和评价","10月到次年3月是旺季，房价翻倍"]},
+"桂林":{p:"广西",e:"🛶",tag:"山水甲天下",spots:[
+ {n:"漓江竹筏",e:"🛶",d:"杨堤到兴坪精华段，20元人民币背景取景地，竹筏需提前约。",t:"竹筏约200元 · 建议半天"},
+ {n:"象鼻山",e:"🐘",d:"桂林城徽，巨象饮水漓江，拍照经典机位。",t:"门票约55元 · 建议1-2小时"},
+ {n:"阳朔西街·遇龙河",e:"🏮",d:"洋人街夜色与遇龙河人工竹筏，比漓江更静谧。",t:"西街免费竹筏约200元 · 建议一天"},
+ {n:"龙脊梯田",e:"🌾",d:"平安寨金坑大寨，春秋灌水收割两季最美，车程约2小时。",t:"门票约80元 · 建议一天"},
+ {n:"两江四湖",e:"🌃",d:"夜游船穿行城心水系，日月双塔金银同辉。",t:"夜游船约200元 · 建议晚上2小时"}],
+ foods:[{n:"桂林米粉",d:"卤菜粉干拌先吃后加汤"},{n:"啤酒鱼",d:"阳朔漓江鱼啤酒焖，西街招牌"},{n:"荔浦芋扣肉",d:"芋头吸饱肉汁，入口即化"},{n:"油茶",d:"恭城油茶打油茶，配米花"}],
+ routes:[{t:"Day 1 市区线",d:"象鼻山 → 东西巷 → 晚上两江四湖夜游"},{t:"Day 2 漓江线",d:"漓江竹筏 → 兴坪古镇 → 阳朔西街"},{t:"Day 3 阳朔线",d:"遇龙河竹筏 → 十里画廊骑行"}],
+ tips:["漓江竹筏提前预约，旺季一票难求","4-10月最佳，冬季枯水期景色打折","阳朔值得住两晚"]},
+"太原":{p:"山西",e:"🏛️",tag:"锦绣太原城，三晋之源",spots:[
+ {n:"晋祠",e:"⛩️",d:"三晋第一名胜，宋代彩塑侍女像与难老泉，古建爱好者圣地。",t:"门票约80元 · 建议3小时"},
+ {n:"山西博物院",e:"🏛️",d:"晋魂陈列，鸟尊与北朝壁画，看懂山西从这里开始。",t:"免费需预约 · 建议3小时 · 周一闭馆"},
+ {n:"双塔寺",e:"🗼",d:"永祚寺双塔凌霄，明代牡丹紫霞仙，太原城市标志。",t:"门票约30元 · 建议2小时"},
+ {n:"蒙山大佛",e:"🗿",d:"北齐摩崖大佛，比乐山大佛早162年，山间步道清幽。",t:"门票约50元 · 建议半天"},
+ {n:"柳巷·食品街",e:"🍜",d:"太原最老商业街，食品街从街头吃到街尾。",t:"免费 · 建议2小时"}],
+ foods:[{n:"刀削面",d:"飞刀削面柳叶形，浇头随心"},{n:"头脑",d:"清和元药膳早餐，配帽盒"},{n:"过油肉",d:"晋菜头牌，肉片滑嫩醋香"},{n:"莜面栲栳栳",d:"莜面卷蒸制，蘸羊肉臊子"}],
+ routes:[{t:"Day 1 古晋线",d:"晋祠 → 蒙山大佛 → 晚上食品街"},{t:"Day 2 博物线",d:"山西博物院 → 双塔寺 → 柳巷"}],
+ tips:["晋祠在西南郊，公交旅游专线可达","山西面食按碗卖，分量实在","博物院周一闭馆需预约"]},
+"大同":{p:"山西",e:"🗿",tag:"北魏古都，石窟之城",spots:[
+ {n:"云冈石窟",e:"🗿",d:"世界文化遗产，北魏皇家石窟，第20窟露天大佛震撼。",t:"门票约120元 · 建议半天"},
+ {n:"悬空寺",e:"⛩️",d:"挂在恒山峭壁上的千年寺庙，登临限流务必早去。",t:"门票+登临约115元 · 建议2小时"},
+ {n:"大同古城墙",e:"🧱",d:"修复完整的明代城墙，晚上灯光秀与护城河倒影。",t:"免费 · 建议2小时"},
+ {n:"华严寺",e:"🛕",d:"辽金巨刹，薄伽教藏殿合掌露齿菩萨被誉为东方维纳斯。",t:"门票约50元 · 建议2小时"},
+ {n:"大同火山群",e:"🌋",d:"东亚大陆稀有火山群，自驾拍照小众秘境。",t:"免费 · 建议半天"}],
+ foods:[{n:"大同刀削面",d:"山西刀削面看大同，臊子浓郁"},{n:"羊杂",d:"早餐羊杂粉汤暖身"},{n:"浑源凉粉",d:"悬空寺所在地特色，莲花豆点睛"},{n:"黄糕",d:"黍米面蒸制，油炸糕更香"}],
+ routes:[{t:"Day 1 石窟线",d:"云冈石窟 → 大同古城墙夜景 → 华严寺"},{t:"Day 2 恒山线",d:"悬空寺 → 恒山 → 回程浑源凉粉"}],
+ tips:["云冈石窟半天够，请讲解更有收获","悬空寺登临票限量，早上去","古城夜景值得专门留一晚"]},
+"晋中":{p:"山西",e:"🏮",tag:"平遥古城，晋商故里",spots:[
+ {n:"平遥古城",e:"🏮",d:"保存最完整的汉民族古城，通票含22个景点3日有效。",t:"通票约125元 · 建议一天以上"},
+ {n:"日升昌票号",e:"💰",d:"中国第一家票号，汇通天下的晋商传奇起点。",t:"含古城通票 · 建议1小时"},
+ {n:"平遥县衙",e:"⚖️",d:"现存最完整的古代县衙，每天升堂表演。",t:"含古城通票 · 建议1小时"},
+ {n:"双林寺",e:"🛕",d:"东方彩塑艺术宝库，两千余尊明代彩塑，韦驮像堪称神品。",t:"门票约35元 · 建议2小时"},
+ {n:"乔家大院",e:"🏯",d:"大红灯笼高高挂取景地，晋商大院代表。",t:"门票约115元 · 建议半天"}],
+ foods:[{n:"平遥牛肉",d:"冠云老字号，五香卤制"},{n:"碗托",d:"荞面碗托凉拌炒制两吃"},{n:"栲栳栳",d:"莜面卷蘸西红柿酱"},{n:"长山药",d:"平遥三宝之一，拔丝做法"}],
+ routes:[{t:"Day 1 古城线",d:"古城墙 → 日升昌 → 县衙 → 明清街 → 晚上又见平遥演出"},{t:"Day 2 大院线",d:"双林寺 → 乔家大院"}],
+ tips:["古城内步行或电瓶车，机动车限行","通票3日有效，别一天赶完","又见平遥情景剧口碑好，提前购票"]},
+"临汾":{p:"山西",e:"🌊",tag:"华夏之源，黄河之魂",spots:[
+ {n:"壶口瀑布",e:"🌊",d:"黄河之水天上来，世界最大黄色瀑布，春秋水量最大最震撼。",t:"门票约100元 · 建议半天 · 4-5月9-11月最佳"},
+ {n:"洪洞大槐树",e:"🌳",d:"问我祖先在何处，山西洪洞大槐树，寻根祭祖圣地。",t:"门票约80元 · 建议2-3小时"},
+ {n:"广胜寺",e:"🛕",d:"飞虹塔琉璃璀璨，赵城金藏与元代壁画三绝。",t:"门票约55元 · 建议2小时"},
+ {n:"尧庙",e:"⛩️",d:"华夏第一都，尧舜禹古都遗韵，天下第一鼓。",t:"门票约50元 · 建议2小时"},
+ {n:"云丘山",e:"⛰️",d:"万年冰洞群与塔尔坡古村，秋季红叶满山。",t:"门票约80元 · 建议一天"}],
+ foods:[{n:"牛肉丸子面",d:"临汾人的早餐信仰，丸子筋道汤辣"},{n:"洪洞饸饹面",d:"荞面饸饹配臊子"},{n:"曲沃羊汤",d:"奶白羊汤泡饼"},{n:"麻花",d:"酥脆老式麻花"}],
+ routes:[{t:"Day 1 黄河线",d:"壶口瀑布一日（临汾市区车程约2小时）"},{t:"Day 2 寻根线",d:"洪洞大槐树 → 广胜寺 → 尧庙"}],
+ tips:["壶口瀑布春秋水量大，冬季冰瀑也别有味道","临汾西站高铁直达，去壶口建议包车或拼车","大槐树祭祖大典清明前后最热闹"]},
+"运城":{p:"山西",e:"🧂",tag:"河东盐都，关公故里",spots:[
+ {n:"解州关帝庙",e:"⛩️",d:"武庙之祖，全球关庙之冠，春秋楼悬梁吊柱奇观。",t:"门票约60元 · 建议2-3小时"},
+ {n:"永乐宫",e:"🎨",d:"元代道教壁画巅峰，朝元图可与敦煌媲美，殿内禁止闪光灯。",t:"门票约50元 · 建议2小时"},
+ {n:"鹳雀楼",e:"🏯",d:"欲穷千里目更上一层楼，四大名楼之一，顶层望黄河。",t:"门票约55元 · 建议2小时"},
+ {n:"普救寺",e:"💕",d:"西厢记故事发生地，莺莺塔回声奇观。",t:"门票约50元 · 建议2小时"},
+ {n:"运城盐湖",e:"🧂",d:"中国死海，夏季高温时七彩盐田如调色盘。",t:"观景免费 · 夏季色彩最佳"}],
+ foods:[{n:"羊肉泡",d:"运城羊肉泡与西安不同，汤清肉烂"},{n:"北相羊肉胡卜",d:"死面饼丝烩羊肉，百年老味"},{n:"闻喜煮饼",d:"鲁迅点赞的蜜汁点心"},{n:"稷山麻花",d:"酥脆咸香，伴手礼"}],
+ routes:[{t:"Day 1 关公线",d:"解州关帝庙 → 常平关帝家庙 → 盐湖观景"},{t:"Day 2 河东线",d:"永乐宫 → 鹳雀楼 → 普救寺"}],
+ tips:["盐湖夏季色彩最艳，冬季硝花奇观","永乐宫壁画禁闪光灯，保护文物","景点分散，自驾或包车最方便"]},
+"洛阳":{p:"河南",e:"🌸",tag:"千年帝都，牡丹花城",spots:[
+ {n:"龙门石窟",e:"🗿",d:"世界文化遗产，卢舍那大佛微笑千年，西山是精华。",t:"门票约90元 · 建议半天"},
+ {n:"白马寺",e:"🛕",d:"中国第一古刹，佛教传入中原后第一座寺院，国际佛殿区异域风情。",t:"门票约35元 · 建议2小时"},
+ {n:"洛邑古城",e:"🏮",d:"汉服夜游顶流，文峰塔灯光与护城河倒影，免费需预约。",t:"免费需预约 · 建议晚上2-3小时"},
+ {n:"老君山",e:"⛰️",d:"远赴人间惊鸿宴，金顶道观群云海仙境，在栾川车程约2小时。",t:"门票约100元+索道 · 建议一天"},
+ {n:"洛阳博物馆",e:"🏛️",d:"十三朝古都珍宝，唐三彩与东汉石辟邪。",t:"免费需预约 · 建议2-3小时 · 周一闭馆"}],
+ foods:[{n:"牛肉汤",d:"洛阳人清晨一碗汤，配饼丝"},{n:"洛阳水席",d:"二十四道菜汤汤水水，真不同老字号"},{n:"不翻汤",d:"绿豆小饼不翻面，老城十字街"},{n:"浆面条",d:"绿豆浆发酵煮面，酸香独特"}],
+ routes:[{t:"Day 1 石窟线",d:"龙门石窟 → 白马寺 → 晚上洛邑古城汉服夜游"},{t:"Day 2 老君山",d:"老君山一日：索道上山 → 金顶 → 云海"},{t:"Day 3 博物线",d:"洛阳博物馆 → 应天门遗址 → 十字街夜市"}],
+ tips:["4月牡丹花会全城花海，房价也涨","龙门石窟西山精华，东山可远观","老君山索道排队久，早去"]},
+};
+
+/* ===== 工具函数 ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HERO='https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QmH0bznTEokSxJxOsrZcZEThnod';
+const amap=(city,kw)=>'https://uri.amap.com/search?keyword='+encodeURIComponent(kw)+'&city='+encodeURIComponent(city);
+const fmtDate=ts=>{const d=new Date(ts);const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());};
+
+function toast(msg){const r=$('#toast-root');r.innerHTML='<div class="toast">'+esc(msg)+'</div>';clearTimeout(toast._t);toast._t=setTimeout(()=>r.innerHTML='',2200);}
+
+/* ===== IndexedDB ===== */
+let db=null;
+function idb(){return new Promise((res,rej)=>{if(db)return res(db);const rq=indexedDB.open('lvji-travel',1);rq.onupgradeneeded=e=>{e.target.result.createObjectStore('checkins',{keyPath:'id'});};rq.onsuccess=e=>{db=e.target.result;res(db);};rq.onerror=()=>rej(rq.error);});}
+async function dbAll(){const d=await idb();return new Promise((res,rej)=>{const rq=d.transaction('checkins').objectStore('checkins').getAll();rq.onsuccess=()=>res(rq.result||[]);rq.onerror=()=>rej(rq.error);});}
+async function dbPut(rec){const d=await idb();return new Promise((res,rej)=>{const tx=d.transaction('checkins','readwrite');tx.objectStore('checkins').put(rec);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
+async function dbDel(id){const d=await idb();return new Promise((res,rej)=>{const tx=d.transaction('checkins','readwrite');tx.objectStore('checkins').delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
+
+/* ===== 全局状态 ===== */
+const state={city:localStorage.getItem('lvji-city')||'',raw:localStorage.getItem('lvji-raw')||'',tab:'spots',records:[],locating:false,locErr:'',q:'',filter:'all'};
+
+/* ===== 定位与逆地理编码 ===== */
+function normCity(s){if(!s)return '';return String(s).replace(/(市|地区|盟|自治州|特别行政区|林区)$/,'').trim();}
+async function reverse(lat,lng){
+  try{const r=await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lng+'&localityLanguage=zh');const j=await r.json();return j.city||j.locality||j.principalSubdivision||'';}
+  catch(e){const r=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+lat+'&lon='+lng+'&accept-language=zh');const j=await r.json();const a=j.address||{};return a.city||a.town||a.county||a.state||'';}
+}
+function locate(){
+  if(state.locating)return;
+  if(!navigator.geolocation){state.locErr='当前浏览器不支持定位，请手动选择城市';render();return;}
+  state.locating=true;state.locErr='';render();
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    try{
+      const raw=await reverse(pos.coords.latitude,pos.coords.longitude);
+      const c=normCity(raw);
+      state.locating=false;
+      if(!c){state.locErr='未能识别所在城市，请手动选择';render();return;}
+      setCity(CITIES[c]?c:'',raw||c);
+      toast(CITIES[c]?'已定位到 '+c+' 📍':'已定位到 '+(raw||c)+'，该城攻略待收录');
+    }catch(e){state.locating=false;state.locErr='城市识别失败，请手动选择或重试';render();}
+  },err=>{
+    state.locating=false;
+    state.locErr=err.code===1?'定位权限被拒绝，请在浏览器设置中允许，或手动选择城市':'定位超时，请重试或手动选择城市';
+    render();
+  },{timeout:12000,maximumAge:60000});
+}
+function setCity(c,raw){state.city=c;state.raw=raw||c;localStorage.setItem('lvji-city',state.city);localStorage.setItem('lvji-raw',state.raw);state.tab='spots';location.hash='#guide';render();}
+
+/* ===== 打卡统计 ===== */
+const recsOf=city=>state.records.filter(r=>r.city===city);
+const doneSpots=city=>new Set(recsOf(city).map(r=>r.spot));
+const photoCount=rs=>rs.reduce((n,r)=>n+(r.photos?r.photos.length:0),0);
+
+/* ===== 图片压缩 ===== */
+function compress(file){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{const M=1280;let w=img.width,h=img.height;if(Math.max(w,h)>M){const k=M/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k);}const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(url);res(cv.toDataURL('image/jpeg',0.82));};img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('图片读取失败'));};img.src=url;});}
+
+/* ===== 打卡弹窗 ===== */
+let ck=null;
+function openCheckin(city,spot,custom){
+  ck={city,spot:custom?'':spot,custom:!!custom,photos:[],note:'',busy:false};
+  drawCheckin();
+}
+function drawCheckin(){
+  if(!ck)return;
+  const m=$('#modal-root');
+  m.innerHTML='<div class="mask" data-act="ck-close-bg"><div class="modal">'
+   +'<h3>📸 打卡'+(ck.custom?'':' · '+esc(ck.spot))+'<button class="x" data-act="ck-close">✕</button></h3>'
+   +'<div class="sub">'+esc(ck.city)+' · 照片仅保存在本机浏览器</div>'
+   +(ck.custom?'<input class="ck-input" id="ck-spot" placeholder="地点名称，如：某某咖啡馆 / 某某山" value="'+esc(ck.spot)+'" maxlength="40">':'')
+   +'<div class="upzone" data-act="ck-pick"><div class="e">🖼️</div><p>点击上传照片（最多3张）</p></div>'
+   +'<input type="file" id="ck-files" accept="image/*" multiple style="display:none">'
+   +(ck.photos.length?'<div class="previews">'+ck.photos.map((p,i)=>'<div class="pv"><img src="'+p+'" alt=""><button class="rm" data-act="ck-rm" data-i="'+i+'">✕</button></div>').join('')+'</div>':'')
+   +'<textarea class="ck-input" id="ck-note" placeholder="写点什么…此刻的心情、攻略心得（可选）" maxlength="300">'+esc(ck.note)+'</textarea>'
+   +'<button class="btn btn-main ck-save" data-act="ck-save" '+((ck.photos.length&&(!ck.custom||ck.spot.trim())&&!ck.busy)?'':'disabled')+'>'+(ck.busy?'保存中…':'盖章打卡 ✓')+'</button>'
+   +'</div></div>';
+  const f=$('#ck-files');
+  if(f)f.onchange=async e=>{
+    const files=[...e.target.files].slice(0,3-ck.photos.length);
+    for(const file of files){try{ck.photos.push(await compress(file));}catch(_){toast('有图片读取失败');}}
+    syncCk();drawCheckin();
+  };
+}
+function syncCk(){const s=$('#ck-spot'),n=$('#ck-note');if(s)ck.spot=s.value;if(n)ck.note=n.value;}
+async function saveCheckin(){
+  syncCk();
+  if(!ck.photos.length){toast('先上传至少一张照片');return;}
+  if(ck.custom&&!ck.spot.trim()){toast('请填写地点名称');return;}
+  ck.busy=true;drawCheckin();
+  let lat=null,lng=null;
+  try{const pos=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:2500,maximumAge:120000}));lat=pos.coords.latitude;lng=pos.coords.longitude;}catch(_){}
+  const rec={id:Date.now()+'-'+Math.random().toString(36).slice(2,7),city:ck.city,spot:ck.spot.trim(),photos:ck.photos,note:ck.note.trim(),ts:Date.now(),lat,lng};
+  try{await dbPut(rec);state.records=await dbAll();ck=null;$('#modal-root').innerHTML='';toast('打卡成功，已盖章 🎉');render();}
+  catch(e){ck.busy=false;drawCheckin();toast('保存失败，请重试');}
+}
+
+/* ===== 视图：攻略 ===== */
+function viewGuide(){
+  if(!state.city&&!state.raw)return viewLocate();
+  const c=CITIES[state.city];
+  if(!c)return viewFallback();
+  const done=doneSpots(state.city);
+  const doneInList=c.spots.filter(s=>done.has(s.n)).length;
+  const pct=Math.round(doneInList/c.spots.length*100);
+  let h='<div class="g-head"><div class="g-city serif"><span class="e">'+c.e+'</span>'+esc(state.city)+'</div>'
+   +'<div class="ops"><button class="btn btn-ghost btn-sm" data-act="locate">'+(state.locating?'定位中…':'📍 重新定位')+'</button>'
+   +'<button class="btn btn-ghost btn-sm" data-act="go" data-view="cities">切换城市</button></div></div>'
+   +'<div class="g-hero"><img src="'+HERO+'" onerror="this.onerror=null;this.src=\'assets/hero.jpg\'" alt="旅行插画">'
+   +'<div class="ov" style="background:linear-gradient(180deg,rgba(30,20,10,.05) 20%,rgba(30,20,10,.6))">'
+   +'<div class="tagline">'+esc(c.tag)+'</div>'
+   +'<div class="prog"><span>打卡进度 '+doneInList+'/'+c.spots.length+'</span><span class="progbar"><i style="width:'+pct+'%"></i></span><span>'+pct+'%</span></div>'
+   +'</div></div>'
+   +'<div class="tabs">'
+   +[['spots','🏞️ 必玩'],['foods','🍜 美食'],['routes','🗓️ 行程'],['tips','💡 贴士']].map(t=>'<button data-act="tab" data-tab="'+t[0]+'" class="'+(state.tab===t[0]?'on':'')+'">'+t[1]+'</button>').join('')
+   +'</div>';
+  if(state.tab==='spots'){
+    h+=c.spots.map(s=>{
+      const n=recsOf(state.city).filter(r=>r.spot===s.n);
+      const isDone=n.length>0;
+      return '<div class="card spot">'+(isDone?'<div class="stamp">已打卡<small>'+photoCount(n)+'张照片</small></div>':'')
+       +'<div class="row"><div class="ico">'+s.e+'</div><div><h4>'+esc(s.n)+'</h4><div class="d">'+esc(s.d)+'</div><div class="t">'+esc(s.t)+'</div></div></div>'
+       +'<div class="acts"><a class="btn btn-ghost btn-sm" href="'+amap(state.city,s.n)+'" target="_blank" rel="noopener">🧭 高德导航</a>'
+       +'<button class="btn btn-teal btn-sm" data-act="checkin" data-spot="'+esc(s.n)+'">📸 '+(isDone?'再打卡':'打卡')+'</button></div></div>';
+    }).join('');
+    h+='<button class="custom-ck" data-act="custom-checkin">＋ 自定义地点打卡（咖啡馆 / 街角 / 任何你想记录的地方）</button>';
+  }else if(state.tab==='foods'){
+    h+=c.foods.map(f=>'<div class="card food"><div class="e">🥢</div><div><h4>'+esc(f.n)+'</h4><p>'+esc(f.d)+'</p></div></div>').join('');
+    h+='<div class="muted" style="text-align:center;margin-top:8px">看到想吃的店，直接高德搜名字就能导航过去</div>';
+  }else if(state.tab==='routes'){
+    h+=c.routes.map(r=>'<div class="card route"><span class="day">'+esc(r.t)+'</span><p>'+esc(r.d)+'</p></div>').join('');
+    h+='<div class="muted" style="text-align:center;margin-top:8px">行程仅供参考，按体力和天气灵活调整</div>';
+  }else{
+    h+=c.tips.map(t=>'<div class="card tipitem"><span class="b">✦</span><span>'+esc(t)+'</span></div>').join('');
+    h+='<div class="card tipitem"><span class="b">✦</span><span>门票与开放时间为参考值，出行前以官方当日公告为准。</span></div>';
+  }
+  return h;
+}
+
+/* ===== 视图：定位首页 ===== */
+function viewLocate(){
+  const hot=['呼和浩特','北京','西安','成都','重庆','杭州','长沙','大理'];
+  return '<div class="hero"><img src="'+HERO+'" onerror="this.onerror=null;this.src=\'assets/hero.jpg\'" alt="旅行插画"><div class="ov"></div>'
+   +'<div class="tx"><h1 class="serif">到一座城，留一张影</h1><p>定位 · 攻略 · 打卡 · 足迹</p></div></div>'
+   +'<div class="card locate-box"><h2>你现在在哪座城市？</h2><div class="muted">允许定位后，自动为你呈上当地攻略</div>'
+   +'<button class="btn btn-main" data-act="locate">'+(state.locating?'<span class="pulse"></span>正在定位…':'📍 定位我的位置')+'</button>'
+   +(state.locErr?'<div class="locate-status err">'+esc(state.locErr)+'</div>':'<div class="locate-status"></div>')
+   +'<div class="privacy">🔒 定位与照片仅保存在你的浏览器本地，不会上传服务器</div></div>'
+   +'<div class="quick-cities"><h3>或直接逛逛热门城市</h3><div class="chips">'
+   +hot.map(c=>'<button class="chip" data-act="pick-city" data-city="'+c+'">'+CITIES[c].e+' '+c+'</button>').join('')
+   +'<button class="chip" data-act="go" data-view="cities">全部 '+Object.keys(CITIES).length+' 城 →</button></div></div>';
+}
+
+/* ===== 视图：未收录城市 ===== */
+function viewFallback(){
+  const name=state.raw||state.city||'未知城市';
+  return '<div class="g-head"><div class="g-city serif"><span class="e">📍</span>'+esc(name)+'</div>'
+   +'<div class="ops"><button class="btn btn-ghost btn-sm" data-act="locate">📍 重新定位</button><button class="btn btn-ghost btn-sm" data-act="go" data-view="cities">切换城市</button></div></div>'
+   +'<div class="card fallback"><h3>这座城市的攻略还在路上 ✍️</h3>'
+   +'<div class="muted">已为你定位到「'+esc(name)+'」，但攻略库暂未收录。可以先用下面的入口探索，打卡功能照常可用。</div>'
+   +'<div class="linklist">'
+   +'<a href="'+amap(name,'旅游景点')+'" target="_blank" rel="noopener">🧭 高德地图 · 搜当地景点<span class="arr">→</span></a>'
+   +'<a href="https://www.xiaohongshu.com/search_result?keyword='+encodeURIComponent(name+'旅游攻略')+'" target="_blank" rel="noopener">📕 小红书 · 看真实游记<span class="arr">→</span></a>'
+   +'<a href="https://www.mafengwo.cn/search/q.php?q='+encodeURIComponent(name)+'" target="_blank" rel="noopener">🐝 马蜂窝 · 查目的地攻略<span class="arr">→</span></a>'
+   +'</div></div>'
+   +'<button class="custom-ck" data-act="custom-checkin">📸 在「'+esc(name)+'」自定义地点打卡</button>'
+   +'<div class="card tipitem" style="margin-top:14px"><span class="b">✦</span><span>通用旅行清单：查天气带衣物 → 订好住宿 → 标记想去的3-5个点 → 留半天随意闲逛，往往最惊喜。</span></div>';
+}
+
+/* ===== 视图：足迹 ===== */
+function viewFootprints(){
+  const rs=state.records.slice().sort((a,b)=>b.ts-a.ts);
+  const cities=[...new Set(rs.map(r=>r.city))];
+  let h='<div class="stats">'
+   +'<div class="card stat"><b>'+cities.length+'</b><span>到过的城市</span></div>'
+   +'<div class="card stat"><b>'+new Set(rs.map(r=>r.city+'|'+r.spot)).size+'</b><span>打卡地点</span></div>'
+   +'<div class="card stat"><b>'+photoCount(rs)+'</b><span>照片</span></div></div>'
+   +'<div class="fp-tools"><select id="fp-filter"><option value="all">全部城市</option>'
+   +cities.map(c=>'<option value="'+esc(c)+'" '+(state.filter===c?'selected':'')+'>'+esc(c)+'</option>').join('')+'</select>'
+   +'<button class="btn btn-ghost btn-sm" data-act="export">⬇️ 导出备份</button>'
+   +'<button class="btn btn-ghost btn-sm" data-act="import">⬆️ 导入备份</button></div>';
+  if(!rs.length)return h+'<div class="empty"><div class="e">📷</div><p>还没有打卡记录<br>去「当地攻略」找个景点，拍下第一张照片吧</p><br><button class="btn btn-main btn-sm" data-act="go" data-view="guide">去打卡 →</button></div>';
+  const shown=state.filter==='all'?rs:rs.filter(r=>r.city===state.filter);
+  const groups={};shown.forEach(r=>{(groups[r.city]=groups[r.city]||[]).push(r);});
+  for(const city of Object.keys(groups)){
+    h+='<div class="fp-city serif">'+(CITIES[city]?CITIES[city].e:'📍')+' '+esc(city)+'<span class="tag">'+groups[city].length+' 次打卡</span></div>';
+    h+=groups[city].map(r=>'<div class="card rec"><div class="ph">'
+      +r.photos.map((p,i)=>'<img src="'+p+'" data-act="zoom" data-id="'+r.id+'" data-i="'+i+'" alt="打卡照片">').join('')+'</div>'
+      +'<div class="meta"><h4>'+esc(r.spot)+'</h4><time>'+fmtDate(r.ts)+'</time>'
+      +'<button class="del" data-act="del" data-id="'+r.id+'">删除</button></div>'
+      +(r.note?'<div class="note">'+esc(r.note)+'</div>':'')+'</div>').join('');
+  }
+  h+='<div class="foot-note">照片保存在本机浏览器数据库中<br>换设备或清理浏览器数据前，记得先「导出备份」</div>';
+  return h;
+}
+
+/* ===== 视图：城市大全 ===== */
+function viewCities(){
+  const q=state.q.trim();
+  const list=Object.keys(CITIES).filter(c=>!q||c.includes(q)||CITIES[c].p.includes(q));
+  return '<div class="search">🔍<input id="city-q" placeholder="搜索城市或省份，如：山西 / 大理" value="'+esc(state.q)+'"></div>'
+   +'<div class="citygrid">'+list.map(c=>{
+     const d=doneSpots(c).size;
+     return '<button class="card ccard" data-act="pick-city" data-city="'+c+'"><div class="e">'+CITIES[c].e+'</div><h4>'+c+'</h4><div class="p">'+CITIES[c].p+' · '+CITIES[c].spots.length+'个必玩</div>'+(d?'<div class="n">✓ 已打卡 '+d+' 处</div>':'')+'</button>';
+   }).join('')+'</div>'
+   +(list.length?'':'<div class="empty"><div class="e">🧭</div><p>没有找到「'+esc(q)+'」<br>定位到该城市后仍可自定义打卡</p></div>');
+}
+
+/* ===== 渲染与路由 ===== */
+function render(){
+  const v=(location.hash||'#guide').replace('#','');
+  const app=$('#app');
+  if(v==='footprints')app.innerHTML=viewFootprints();
+  else if(v==='cities')app.innerHTML=viewCities();
+  else app.innerHTML=viewGuide();
+  ['guide','footprints','cities'].forEach(x=>{const b=$('#nv-'+x);if(b)b.classList.toggle('on',(v||'guide')===x||(x==='guide'&&!['footprints','cities'].includes(v)));});
+  const sel=$('#fp-filter');if(sel)sel.onchange=e=>{state.filter=e.target.value;render();};
+  const q=$('#city-q');if(q)q.oninput=e=>{state.q=e.target.value;const pos=e.target.selectionStart;render();const nq=$('#city-q');nq.focus();nq.setSelectionRange(pos,pos);};
+}
+window.addEventListener('hashchange',render);
+
+/* ===== 事件委托 ===== */
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;
+  const act=t.dataset.act;
+  if(act==='go'){location.hash='#'+t.dataset.view;render();}
+  else if(act==='locate')locate();
+  else if(act==='tab'){state.tab=t.dataset.tab;render();}
+  else if(act==='pick-city')setCity(t.dataset.city,t.dataset.city);
+  else if(act==='checkin')openCheckin(state.city,t.dataset.spot,false);
+  else if(act==='custom-checkin')openCheckin(state.city||state.raw||'未知城市','',true);
+  else if(act==='ck-close'){ck=null;$('#modal-root').innerHTML='';}
+  else if(act==='ck-close-bg'){if(e.target===t){ck=null;$('#modal-root').innerHTML='';}}
+  else if(act==='ck-pick'){$('#ck-files').click();}
+  else if(act==='ck-rm'){syncCk();ck.photos.splice(+t.dataset.i,1);drawCheckin();}
+  else if(act==='ck-save')saveCheckin();
+  else if(act==='zoom'){const r=state.records.find(x=>x.id===t.dataset.id);if(r){const src=r.photos[+t.dataset.i];$('#modal-root').innerHTML='<div class="lightbox" data-act="lb-close"><img src="'+src+'" alt="打卡照片"><button class="x" data-act="lb-close">✕</button></div>';}}
+  else if(act==='lb-close'){$('#modal-root').innerHTML='';}
+  else if(act==='del'){const id=t.dataset.id;if(confirm('删除这条打卡记录？照片会一并删除。')){await dbDel(id);state.records=await dbAll();toast('已删除');render();}}
+  else if(act==='export'){
+    if(!state.records.length){toast('还没有打卡记录');return;}
+    const blob=new Blob([JSON.stringify({app:'lvji',ver:1,exported:Date.now(),records:state.records},null,0)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='旅迹打卡备份-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('备份已下载 📦');
+  }
+  else if(act==='import'){$('#import-file').click();}
+});
+$('#import-file').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const j=JSON.parse(await f.text());
+    const rs=Array.isArray(j)?j:j.records;
+    if(!Array.isArray(rs))throw 0;
+    let n=0;
+    for(const r of rs){if(r&&r.id&&r.city&&r.spot&&Array.isArray(r.photos)){await dbPut(r);n++;}}
+    state.records=await dbAll();toast('已导入 '+n+' 条打卡 ✅');render();
+  }catch(_){toast('备份文件格式不正确');}
+  e.target.value='';
+});
+
+/* ===== 启动 ===== */
+(async function boot(){
+  try{state.records=await dbAll();}catch(_){state.records=[];}
+  render();
+})();
+</script>
+</body>
+</html>
