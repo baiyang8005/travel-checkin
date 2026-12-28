@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-28T18:20:00+08:00",
+  "guides": {
+    "北京": {
+      "winterNote": "冬春出行提示：热门博物馆、古建与观景平台常实行实名预约或有季节性闭馆，出发前请在官方公众号/小程序核对当日开放时间、预约名额和天气。",
+      "tips": ["冬春交替注意昼夜温差，热门场馆尽量提前实名预约。"]
+    },
+    "西安": {
+      "winterNote": "冬春出行提示：热门博物馆、古建与观景平台常实行实名预约或有季节性闭馆，出发前请在官方公众号/小程序核对当日开放时间、预约名额和天气。",
+      "tips": ["冬春交替注意昼夜温差，热门场馆尽量提前实名预约。"]
+    },
+    "成都": {
+      "winterNote": "冬春出行提示：热门博物馆、古建与观景平台常实行实名预约或有季节性闭馆，出发前请在官方公众号/小程序核对当日开放时间、预约名额和天气。",
+      "tips": ["冬春交替注意昼夜温差，热门场馆尽量提前实名预约。"]
+    },
+    "杭州": {
+      "winterNote": "冬春出行提示：热门博物馆、古建与观景平台常实行实名预约或有季节性闭馆，出发前请在官方公众号/小程序核对当日开放时间、预约名额和天气。",
+      "tips": ["冬春交替注意昼夜温差，热门场馆尽量提前实名预约。"]
+    },
+    "上海": {
+      "winterNote": "冬春出行提示：热门博物馆、古建与观景平台常实行实名预约或有季节性闭馆，出发前请在官方公众号/小程序核对当日开放时间、预约名额和天气。",
+      "tips": ["冬春交替注意昼夜温差，热门场馆尽量提前实名预约。"]
+    },
+    "重庆": {
+      "winterNote": "冬春出行提示：热门博物馆、古建与观景平台常实行实名预约或有季节性闭馆，出发前请在官方公众号/小程序核对当日开放时间、预约名额和天气。",
+      "tips": ["冬春交替注意昼夜温差，热门场馆尽量提前实名预约。"]
+    }
+  },
+  "events": [
+    {"id":"gz-firefly-40-2027","type":"comic","title":"第40届萤火虫动漫游戏嘉年华 · 广州站","city":"广州","start":"2027-01-01","end":"2027-01-03","venue":"广州琶洲·保利世贸博览馆1-6号馆","status":"已官宣","note":"每日09:00-17:00，16:00停止检票；官方提示购票身份证强实名入场。","source":"https://www.sina.cn/news/detail/5354692800675891.html","ticket":"bilibili"},
+    {"id":"cs-acc-47-2027","type":"comic","title":"第47届长沙ACC动漫展","city":"长沙","start":"2027-01-01","end":"2027-01-02","venue":"长沙国际会展中心（光达）","status":"已官宣","note":"元旦假期漫展，设嘉宾见面、游戏IP专区、特摄表演等。","source":"http://cshzw.changsha.gov.cn/hzzx/zxzh/202612/t20261222_12655146.html","ticket":"bilibili"},
+    {"id":"qd-dc-2027","type":"comic","title":"青岛DCSP2027动漫游戏嘉年华","city":"青岛","start":"2027-01-01","end":"2027-01-02","venue":"青岛国际会展中心（崂山馆）","status":"已官宣","note":"青岛元旦漫展，嘉宾与舞台安排以主办方最新公告为准。","source":"https://www.sina.cn/media/2827115057","ticket":"bilibili"},
+    {"id":"wh-cgf-18-2027","type":"comic","title":"武汉第十八届CGF动漫游戏节","city":"武汉","start":"2027-01-01","end":"2027-01-02","venue":"武汉中国光谷科技会展中心","status":"已开票","note":"官方票务页显示每日09:00-17:00，实名电子票。","source":"https://show.bilibili.com/platform/detail.html?id=1006732","ticket":"bilibili","biliId":"1006732"},
+    {"id":"bj-ijoy-31-2027","type":"comic","title":"第31届北京IJOY国际动漫游戏狂欢节","city":"北京","start":"2027-01-23","end":"2027-01-24","venue":"北京国家会议中心一层 E1-E4馆","status":"已官宣","note":"地铁奥林匹克公园站附近；嘉宾签售时间分日安排，出发前看终宣。","source":"https://www.sina.cn/news/detail/5359070626449561.html","ticket":"bilibili"},
+    {"id":"zz-newworld-11-2027","type":"comic","title":"郑州新世界·御游际国漫文化博览会11TH","city":"郑州","start":"2027-01-23","end":"2027-01-24","venue":"郑州国际会展中心（CBD）","status":"已官宣","note":"寒假国漫展，嘉宾阵容以主办方后续官宣为准。","source":"https://www.bilibili.com/video/BV17LWA6AECR/","ticket":"bilibili"},
+    {"id":"nn-liangya-winter-2027","type":"comic","title":"第二十二届良牙动漫冬季盛典（良牙冬典）","city":"南宁","start":"2027-02-11","end":"2027-02-12","venue":"南宁国际会展中心B区","status":"已官宣","note":"大年初六、初七举办，申摊与嘉宾招募陆续开启。","source":"https://m.weibo.cn/detail/5370197931983186","ticket":"bilibili"},
+    {"id":"cq-dreamland-22-2027","type":"comic","title":"第二十二届重庆梦乡动漫展","city":"重庆","start":"2027-02-13","end":"2027-02-14","venue":"重庆国际博览中心","status":"已开票","note":"公开观展信息显示单日单次票制，入场后无法重复进入，请以购票页最新规则为准。","source":"https://cq.bendibao.com/xiuxian/2026123/169408.shtm","ticket":"bilibili"},
+    {"id":"sh-chinajoy-2027","type":"comic","title":"2027 ChinaJoy 中国国际数码互动娱乐展览会","city":"上海","start":"2027-07-28","end":"2027-08-02","venue":"上海新国际博览中心（SNIEC）","status":"已官宣档期","note":"官方公布展会整体档期7月28日-8月2日；面向公众互动娱乐馆BTOC招商信息为7月30日-8月2日，购票前请核对票种对应日期。","source":"https://m.weibo.cn/detail/5359039309153174","ticket":"bilibili"},
+    {"id":"sh-endfield-echoes-2027","type":"concert","title":"《明日方舟：终末地》终末回响专场演出 · 镌宇留声","city":"上海","start":"2027-01-01","end":"2027-01-03","venue":"上海世博展览馆H1馆","status":"官方称门票已售罄","note":"官方账号提示严格实名制，退票截止前可能有少量回流，勿信黄牛；完整演出内容另于1月10日19:30线上播出。","source":"https://www.sina.cn/media/7745672941","ticket":"bilibili"},
+    {"id":"lyuu-birthday-2027","type":"concert","title":"Liyuu「毛绒绒celebration」2027生日会","city":"上海","start":"2027-01-09","end":"2027-01-09","venue":"ME Hub live house","status":"票务平台在售","note":"来自B站会员购公开项目列表；具体场次、票档与实名规则以项目详情页为准。","source":"https://show.bilibili.com/platform/detail.html?id=1009300","ticket":"bilibili","biliId":"1009300"},
+    {"id":"phantom-blade-zero-gz-2027","type":"concert","title":"《影之刃零》爱恨纵横·听音寻心音乐会 · 广州站","city":"广州","start":"2027-01-08","end":"2027-01-09","venue":"广州白云国际会议中心世纪大会堂","status":"已开票","note":"每晚19:30开演，官方指定票务平台为大麦；上海、北京站情报后续公开。","source":"https://weibo.com/2/detail/5379333340007954","ticket":"damai"},
+    {"id":"phantom-blade-zero-bj-sh-2027","type":"concert","title":"《影之刃零》音乐会 · 上海站 / 北京站","city":"上海","start":"","end":"","dateText":"2027年 · 两站日期待陆续公开","venue":"上海、北京 · 场馆待官方公布","status":"巡演已官宣，场次待公布","note":"官方确认2027广州、上海、北京三城巡演，上海站和北京站演出时间与场馆尚未公开。","source":"https://m.weibo.cn/detail/5379334733040298","ticket":"damai"},
+    {"id":"pleasant-goat-2027-concert","type":"concert","title":"别看我只是一只羊·2027「音你而喜」羊年音乐会","city":"广州","start":"2027-01-15","end":"2027-01-16","venue":"广州大剧院 歌剧厅","status":"已开票","note":"官方公布1月15日、16日19:30演出；渠道含大麦、猫眼、票星球及广州大剧院票务。","source":"https://www.sina.cn/news/detail/5371046367594331.html","ticket":"damai"},
+    {"id":"miku-with-you-2027-watch","type":"concert","title":"初音未来「未来有你 / MIKU WITH YOU」系列追踪","city":"全国","start":"","end":"","dateText":"2027年中国场次 · 等待官方公布","venue":"待官方公布","status":"系列关注 · 未官宣","note":"2026上海与成都站已举办；2027中国场次尚未查到官方定档，不预填日期。可在官方账号确认后再安排行程。","source":"https://www.sina.cn/media/2462905490","ticket":"bilibili"},
+    {"id":"luotianyi-live-2027-watch","type":"concert","title":"洛天依 2027线下演唱会 / 巡演动态追踪","city":"全国","start":"","end":"","dateText":"2027年场次 · 等待官方公布","venue":"待官方公布","status":"系列关注 · 未官宣","note":"暂未查到官方公布的2027个人线下巡演固定档期；以Vsinger与洛天依官方账号公告为准，谨防未官宣先收款。","source":"https://www.sina.cn/media/5146173015","ticket":"damai"}
+  ]
+}
