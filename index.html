@@ -26,15 +26,11 @@ body{
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;border:none;cursor:pointer;background:none;color:inherit}
 img{display:block;max-width:100%}
-
-/* ===== 顶栏 ===== */
 .topbar{position:sticky;top:0;z-index:50;background:rgba(246,242,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .topbar .in{max-width:720px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
 .logo{font-size:20px;font-weight:900;letter-spacing:1px;display:flex;align-items:center;gap:8px}
 .logo .dot{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--coral),var(--sun));display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 3px 8px rgba(255,107,74,.35)}
 .topbar .slogan{font-size:11px;color:var(--sub);margin-left:auto;letter-spacing:2px}
-
-/* ===== 通用卡片 ===== */
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid rgba(236,229,216,.7)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;font-weight:700;transition:transform .12s,box-shadow .12s}
 .btn:active{transform:scale(.96)}
@@ -44,8 +40,6 @@ img{display:block;max-width:100%}
 .btn-sm{padding:7px 14px;font-size:12.5px}
 .muted{color:var(--sub);font-size:12.5px}
 .tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;background:#f3ede1;color:#9a7b4f;font-weight:500}
-
-/* ===== 定位首页 ===== */
 .hero{position:relative;border-radius:22px;overflow:hidden;margin-top:18px;box-shadow:var(--shadow)}
 .hero img{width:100%;height:230px;object-fit:cover}
 .hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,10,0) 30%,rgba(30,20,10,.62))}
@@ -65,8 +59,6 @@ img{display:block;max-width:100%}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:500;box-shadow:0 2px 8px rgba(60,45,20,.05)}
 .chip:active{transform:scale(.95)}
-
-/* ===== 攻略页 ===== */
 .g-head{display:flex;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
 .g-city{font-size:22px;font-weight:900;display:flex;align-items:center;gap:8px}
 .g-city .e{font-size:24px}
@@ -101,15 +93,11 @@ img{display:block;max-width:100%}
 .tipitem .b{color:var(--sun);font-weight:900}
 .custom-ck{width:100%;margin-top:6px;padding:14px;border:2px dashed #d8cdb9;border-radius:var(--r);color:var(--sub);font-size:14px;font-weight:700;background:rgba(255,255,255,.5)}
 .custom-ck:active{background:#fff}
-
-/* ===== 未收录城市 ===== */
 .fallback{padding:22px;margin-top:14px}
 .fallback h3{font-size:18px;font-weight:900;margin-bottom:4px}
 .linklist{margin-top:14px;display:flex;flex-direction:column;gap:9px}
 .linklist a{display:flex;align-items:center;gap:10px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;font-size:14px;font-weight:500;background:#fff}
 .linklist a .arr{margin-left:auto;color:var(--sub)}
-
-/* ===== 足迹页 ===== */
 .stats{display:flex;gap:10px;margin-top:16px}
 .stat{flex:1;padding:16px 8px;text-align:center}
 .stat b{font-size:26px;font-weight:900;background:linear-gradient(135deg,var(--coral),var(--sun));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
@@ -130,8 +118,6 @@ img{display:block;max-width:100%}
 .empty{text-align:center;padding:50px 20px;color:var(--sub)}
 .empty .e{font-size:46px;margin-bottom:10px}
 .empty p{font-size:13.5px}
-
-/* ===== 城市列表 ===== */
 .search{margin-top:16px;display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;box-shadow:var(--shadow)}
 .search input{flex:1;border:none;outline:none;font-family:inherit;font-size:14px;background:none;color:var(--ink)}
 .citygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:16px}
@@ -142,15 +128,11 @@ img{display:block;max-width:100%}
 .ccard h4{font-size:15.5px;font-weight:900;margin-top:6px}
 .ccard .p{font-size:11px;color:var(--sub)}
 .ccard .n{font-size:11px;color:var(--teal);margin-top:5px;font-weight:700}
-
-/* ===== 底部导航 ===== */
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .nav .in{max-width:720px;margin:0 auto;display:flex}
 .nav button{flex:1;padding:9px 0 7px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--sub);font-weight:500}
 .nav button .i{font-size:21px;line-height:1}
 .nav button.on{color:var(--coral-d);font-weight:900}
-
-/* ===== 弹窗 ===== */
 .mask{position:fixed;inset:0;z-index:100;background:rgba(30,22,12,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;animation:fin .2s}
 @media(min-width:560px){.mask{align-items:center}}
 @keyframes fin{from{opacity:0}to{opacity:1}}
@@ -177,8 +159,6 @@ textarea.ck-input{resize:vertical;min-height:70px}
 .lightbox .x{position:absolute;top:16px;right:18px;color:#fff;font-size:26px;padding:8px}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:300;background:var(--ink);color:#fff;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:fin .2s;white-space:nowrap}
 .foot-note{margin-top:26px;font-size:11px;color:#b3a996;text-align:center;line-height:1.8}
-
-/* ===== 天数行程生成器 ===== */
 .planner{padding:20px 16px;margin-bottom:12px;text-align:center}
 .planner h4{font-size:16px;font-weight:900;margin-bottom:12px}
 .stepper{display:flex;align-items:center;justify-content:center;gap:16px}
@@ -426,7 +406,7 @@ const CITIES = {
  {n:"双塔寺",e:"🗼",d:"永祚寺双塔凌霄，明代牡丹紫霞仙，太原城市标志。",t:"门票约30元 · 建议2小时"},
  {n:"蒙山大佛",e:"🗿",d:"北齐摩崖大佛，比乐山大佛早162年，山间步道清幽。",t:"门票约50元 · 建议半天"},
  {n:"柳巷·食品街",e:"🍜",d:"太原最老商业街，食品街从街头吃到街尾。",t:"免费 · 建议2小时"}],
- foods:[{n:"刀削面",d:"飞刀削面柳叶形，浇头随心"},{n:"头脑",d:"清和元药膳早餐，配帽盒"},{n:"过油肉",d:"晋菜头牌，肉片滑嫩醋香"},{n:"莜面栲栳",d:"莜面卷蒸制，蘸羊肉臊子"}],
+ foods:[{n:"刀削面",d:"飞刀削面柳叶形，浇头随心"},{n:"头脑",d:"清和元药膳早餐，配帽盒"},{n:"过油肉",d:"晋菜头牌，肉片滑嫩醋香"},{n:"莜面栲栳栳",d:"莜面卷蒸制，蘸羊肉臊子"}],
  routes:[{t:"Day 1 古晋线",d:"晋祠 → 蒙山大佛 → 晚上食品街"},{t:"Day 2 博物线",d:"山西博物院 → 双塔寺 → 柳巷"}],
  tips:["晋祠在西南郊，公交旅游专线可达","山西面食按碗卖，分量实在","博物院周一闭馆需预约"]},
 "大同":{p:"山西",e:"🗿",tag:"北魏古都，石窟之城",spots:[
@@ -638,7 +618,7 @@ const CITIES = {
  {n:"开元寺",e:"🛕",d:"东西塔与桑莲古迹，世遗核心。",t:"免费 · 建议2小时"},
  {n:"西街",e:"🏮",d:"千年古街，面线糊与钟楼夜景。",t:"免费 · 建议晚上2小时"},
  {n:"清源山",e:"⛰️",d:"老君岩道教石刻，俯瞰泉州。",t:"门票约70元 · 建议半天"},
- {n:"蟳埔村",e:"🌸",d:"簪花围与蚵壳，渔女风情出片。",t:"免费 · 建议2小时"}],
+ {n:"蟳埔村",e:"🌸",d:"簪花围与蚵壳厝，渔女风情出片。",t:"免费 · 建议2小时"}],
  foods:[{n:"面线糊",d:"糊而不烂早餐"},{n:"土笋冻",d:"闽南胶质冻"},{n:"姜母鸭",d:"姜香鸭肉滋补"}],
  routes:[{t:"Day 1 古城线",d:"开元寺 → 西街 → 钟楼"},{t:"Day 2 山海线",d:"清源山 → 蟳埔村簪花"}],
  tips:["蟳埔簪花围体验出片","世遗之城慢慢逛"]},
